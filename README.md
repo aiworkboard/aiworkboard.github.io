@@ -250,19 +250,26 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 - `posted_at` is taken from the source when available (Micro1 `date_posted` / `create_datetime`, Terac `publishedAt`, Turing `createdDate`) and otherwise set on first discovery. Existing jobs keep their original `posted_at` across syncs.
 - `src/data/jobs.json`, the homepage, category/region/company pages, and keyword pages all sort newest first by `posted_at`.
 - `src/pages/j/[code].astro` generates short redirect URLs (`https://aiworkboard.github.io/j/<code>/`) that land on the affiliate-tracked `apply_url`; these are the links used in Bluesky posts so every click still carries tracking.
-- `scraper/bsky_post.py` publishes up to 3 of the newest unposted jobs as a formatted Bluesky post with clickable link facets, an external card to the live board, and a "All N roles" link. It maintains `src/data/bsky_state.json` to avoid reposting the same jobs.
-- The sync workflow runs the Bluesky poster on every update (skips when there are no new jobs), then follows up to 25 new experts (`BSKY_FOLLOW_COUNT`, default 25) after each data publish. Credentials live only in repository secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
+- `scraper/bsky_post.py` publishes a formatted Bluesky post with clickable link facets, an external card to the live board, and an "All N roles" link on **every sync**:
+  1. **New first:** unpublished jobs posted in the last 48 hours, newest first. Header: `New AI training jobs on AIworkboard`.
+  2. **Never-published rotation:** when no newer job is waiting, rotate through unpublished older jobs up to 21 days old, favoring higher-paying/diverse roles. Header: `Open AI training jobs on AIworkboard`.
+  3. **Recycle fallback:** once every eligible job has been featured, recycle the least-recently posted jobs after a 72-hour cooldown. Header: `Featured AI training jobs on AIworkboard`.
+- `src/data/bsky_state.json` now records IDs that were **actually published** and their last-posted time. Legacy state marked every seen job as posted; on first run it is rebuilt from the public Bluesky author feed so never-published jobs are not skipped.
+- Configurable via `BSKY_NEW_WINDOW_HOURS` (default `48`), `BSKY_ROTATION_MAX_AGE_DAYS` (default `21`), and `BSKY_RECYCLE_COOLDOWN_HOURS` (default `72`).
+- The sync workflow runs the Bluesky poster on every update, then follows up to 25 new experts (`BSKY_FOLLOW_COUNT`, default 25) after each data publish. Credentials live only in repository secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
 - The follow routine searches targeted AI-work queries, filters out companies/journalists/anti-AI/generic accounts, requires relevant bio signals + activity, scores candidates, and skips accounts already followed via the API or previous attempts. It saves progress in `src/data/bsky_follow_state.json` and sleeps between follow writes.
 - Manual triggers for all automation:
   - `.github/workflows/sync-and-deploy.yml` (`workflow_dispatch` with `bsky_follow_count` and `bsky_follow_dry_run` inputs) — full scrape, Bluesky post + follow, commit, deploy.
   - `.github/workflows/bsky-post.yml` (`workflow_dispatch` with `force` and `dry_run`) — test the Bluesky post any time without redeploying.
   - `.github/workflows/bsky-follow.yml` (`workflow_dispatch` with `count` and `dry_run`) — preview or run the follow shortlist any time.
   - `.github/workflows/weekly-digest.yml` (`workflow_dispatch`) — publish/update this week's top-15 release immediately.
-  - The 60-minute cadence is configured in `.github/workflows/sync-and-deploy.yml` (`cron: '52 * * * *'`).
+  - The 60-minute cadence is configured in `.github/workflows/sync-and-deploy.yml` (`cron: '0 * * * *'`), with a Cloudflare Cron fallback at `30 * * * *`.
 
 ```bash
 # Local Bluesky preview without publishing
 BSKY_DRY_RUN=true python3 scraper/bsky_post.py
+# Preview the never-published older-job rotation
+BSKY_DRY_RUN=true BSKY_NEW_WINDOW_HOURS=0 python3 scraper/bsky_post.py
 # Publish the newest selection immediately
 BSKY_FORCE=true python3 scraper/bsky_post.py
 ```
