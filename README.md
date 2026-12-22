@@ -181,12 +181,12 @@ Implemented against the public-artifact, browser-execution, and pluggable-infere
 
 ### Procurement demo (separate origin)
 
-A mock buyer-side **Open Agentic Web procurement** entry page is live at **`https://isgudtek.github.io/procurement/`** (source: `github.com/isgudtek/procurement`). It deliberately runs on a separate GitHub Pages origin from AIworkboard and is the intended procurement entry landing page for the challenge. The page:
+A mock buyer-side **Open Agentic Web procurement** entry page is live at **`https://isgudtek.github.io/job-procurement/`** (source: `github.com/isgudtek/job-procurement`). It deliberately runs on a separate GitHub Pages origin from AIworkboard and is the intended procurement entry landing page for the challenge. The page:
 
 - The procurement agent `procurement_agent` has one remote provider tool, `https://aiworkboard.github.io/aiworkboard` (only provider in this build), plus local read action `website_get_procurement_state`.
 - It calls the live AIworkboard network after the visitor approves the consent card, compares grounded offers, and places job-detail/apply links in an **Apply handoff** panel. The visitor must press **Accept & open apply link**; nothing is submitted automatically.
 - Default inference uses the same publisher-funded Worker; **Gemini Nano (local)** is available under AI model settings, along with BYOK.
-- Stage 1 check: `node <agentic-web>/conformance/check_site.mjs https://isgudtek.github.io/procurement/` returns **PASS** on the live site, including a real-model request (`page.real_request: made, 200`).
+- Stage 1 check: `node <agentic-web>/conformance/check_site.mjs https://isgudtek.github.io/job-procurement/` returns **PASS** on the live site, including a real-model request (`page.real_request: made, 200`).
 
 ### Bob runtime and knowledge checks
 
