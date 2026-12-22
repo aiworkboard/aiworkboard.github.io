@@ -494,9 +494,36 @@ body.bob-landing .bob-landing-note {
 }
 
 body.bob-landing #agent-app [data-ns-slot='header'],
-body.bob-landing #agent-app [data-ns-slot='agents'],
-body.bob-landing #agent-app [data-ns-slot='settings'] {
+body.bob-landing #agent-app [data-ns-slot='agents'] {
   display: none;
+}
+
+body.bob-landing #agent-app [data-ns-slot='settings'] {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 12px auto 0;
+  text-align: left;
+}
+
+body.bob-landing #agent-app [data-ns-slot='settings'] > details.ns-settings {
+  margin: 0;
+  border: 1px solid var(--bob-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+body.bob-landing #agent-app [data-ns-slot='settings'] > details.ns-settings > summary {
+  padding: 10px 12px;
+  color: var(--bob-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.bob-landing #agent-app [data-ns-slot='settings'] .ns-settings-body {
+  padding: 2px 12px 12px;
 }
 
 body.bob-landing .assistant-panels {
@@ -513,6 +540,7 @@ body.bob-landing #agent-app .ns-chat {
   border: 0;
   border-radius: 0;
   background: transparent;
+  min-height: 0;
 }
 
 body.bob-landing #agent-app .ns-msgs,
