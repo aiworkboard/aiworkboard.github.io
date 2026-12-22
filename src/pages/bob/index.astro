@@ -28,7 +28,7 @@ const home = `${base}/`;
     <script is:inline type="module" src={asset('site.js')}></script>
     <script is:inline src={asset('share.js')}></script>
   </head>
-  <body>
+  <body class="bob-landing">
     <header class="bob-topbar">
       <div class="bob-wrap bob-topbar-inner">
         <a href={home} class="bob-brand" aria-label="AIworkboard home">
@@ -60,12 +60,12 @@ const home = `${base}/`;
     <div id="share-toast" class="bob-share-toast" role="status" aria-live="polite">Link copied</div>
 
     <main class="bob-wrap bob-main">
-      <section class="bob-hero" aria-labelledby="bob-title">
+      <section class="bob-landing-copy" aria-labelledby="bob-title">
         <p class="bob-eyebrow">Open Agentic Web assistant</p>
-        <h1 id="bob-title">Meet <span>Bob</span>, the AIworkboard agent.</h1>
+        <h1 id="bob-title">What can <span>Bob</span> help you find?</h1>
         <p class="bob-lede">
-          Ask Bob to find remote AI training, data annotation, and model evaluation jobs. He searches live listings,
-          compares roles, and gives you each platform's apply link. Bob cannot apply on your behalf.
+          Search live remote AI training, data annotation, and model evaluation jobs. Bob compares roles and gives
+          you each platform's apply link. He cannot apply on your behalf.
         </p>
         <div class="bob-facts" aria-label="How Bob works">
           <span class="bob-pill"><strong>Default inference</strong> included</span>
@@ -93,6 +93,7 @@ const home = `${base}/`;
           </div>
           <div data-ns-slot="settings"></div>
         </div>
+        <p class="bob-landing-note">Bob can make mistakes. Verify role details on the platform before applying.</p>
       </section>
 
       <footer class="bob-footer">
@@ -104,5 +105,31 @@ const home = `${base}/`;
         </p>
       </footer>
     </main>
+    <script is:inline>
+      (() => {
+        const sync = () => {
+          const started = Boolean(document.querySelector('#ns-msgs .ns-msg.user'));
+          document.body.classList.toggle('bob-landing', !started);
+          const input = document.querySelector('#ns-input');
+          if (input) {
+            input.setAttribute(
+              'placeholder',
+              started ? 'Reply to Bob…' : 'Ask Bob to find remote AI training jobs…',
+            );
+          }
+        };
+        const start = () => {
+          const app = document.querySelector('#agent-app');
+          if (!app) return;
+          new MutationObserver(sync).observe(app, { childList: true, subtree: true });
+          sync();
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', start, { once: true });
+        } else {
+          start();
+        }
+      })();
+    </script>
   </body>
 </html>

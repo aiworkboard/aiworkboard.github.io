@@ -353,7 +353,7 @@ export class WorkboardData {
       jobs,
       caveats_applied: compactCaveats(caveatsData),
       note:
-        'Summaries apply listing caveats. Call website_get_job (through job_detail_agent) before quoting body pay, requirements, warnings, apply links, or comparing specific roles.',
+        'Summaries apply listing caveats. Every job includes a detail_url on AIworkboard; link each job mentioned to its detail_url. Call website_get_job (through job_detail_agent) before quoting body pay, requirements, warnings, apply links, or comparing specific roles.',
     };
   }
 
@@ -398,7 +398,7 @@ export class WorkboardData {
       source_url: job.source_url || job.apply_url,
       caveats_applied: compactCaveats(caveatsData),
       note:
-        'Title and body text override scraped category/region tags. If header and body pay differ, state both figures and the exact pay_model. Applications open on the platform; AIworkboard cannot submit an application or verify changing role details.',
+        'Title and body text override scraped category/region tags. If header and body pay differ, state both figures and the exact pay_model. Link the job title to detail_url and include apply_url when mentioning this job. Applications open on the platform; AIworkboard cannot submit an application or verify changing role details.',
     };
   }
 

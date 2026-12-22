@@ -208,6 +208,9 @@ test('network is valid, two-agent, grounded, and read-only', async () => {
   assert.match(front.instructions, /Keep in-scope answers terse: short bullets, exact numbers from JSON, no filler\./);
   assert.match(front.instructions, /one_time_flat/);
   assert.match(front.instructions, /tax returns, brokerage\/trade histories/);
+  assert.match(front.instructions, /LINKS \(required\):/);
+  assert.match(front.instructions, /\[job title\]\(detail_url\)/);
+  assert.match(specialist.instructions, /\[job title\]\(detail_url\)/);
 });
 
 test('read-only actions register locally and register on the bridge', async () => {
