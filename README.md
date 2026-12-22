@@ -119,8 +119,83 @@ src/pages/location/[region].astro       Region landing pages
 src/pages/company/[platform].astro      Company profile pages
 src/pages/search/[slug].astro           Programmatic keyword search pages (3+ matches)
 src/utils/taxonomy.ts                   Slugs, metadata, categories, regions, platforms, keywords
+agent/aiworkboard.hocon                 Bob agent-network source (2 agents, read-only tools)
+agent/vendor/agentify-website/          Pinned official agentify-website kit + runtime provenance
+public/runtime/                         Browser runtime copied unchanged from agentify-website
+public/agent-manifest.json              Open Agentic Web manifest (publisher inference + BYOK)
+public/aiworkboard.network.json         Resolved data-only agent network
+public/site.js                          Bob runtime boot script (separate /bob/ page)
+public/agent-data.js                    Job search, knowledge loading, pay/caveat analysis
+public/site-actions.js                  Local read-only website actions
+public/bridge/bridge-actions.js         Public reads shared with calling agent sites
+public/platforms.json                   Platform onboarding, assessment, payout knowledge
+public/sector-overview.json             Sector work and pay-model overview
+public/listing-caveats.json             Listing interpretation caveats
+src/pages/jobs.json.ts                  Static JSON listing feed with descriptions
+src/pages/bob/index.astro               Standalone Bob agent page
+src/styles/bob.css                      Standalone Bob page styling
+worker/                                 Cloudflare Worker inference endpoint (secret + CORS)
+tests/agent/                            Bob network, runtime, and Worker tests
 README.md                               Auto-updated README (top block + job table)
 ```
+
+## Bob and Open Agentic Web conformity
+
+Bob is the standalone, customer-facing agent at **`/bob/`**. Existing board pages keep their current UI; the only new route is `/bob/`.
+
+### Published Open Agentic Web artifacts
+
+- `/agent-manifest.json` — manifest with network `aiworkboard`, front agent `bob`, publisher-funded default inference, BYOK route, closed peer policy, and read-only action catalog.
+- `/aiworkboard.network.json` — resolved data-only network with two agents: `bob` (front) and `job_detail_agent` (full listing detail specialist).
+- `/links.json`, `/agent-mcp.json`, `/.well-known/nsdeploy.json`, `/.well-known/nsdeploy-agent.json` — peer/discovery metadata.
+- `/runtime/` — unmodified copy of the official `agentify-website` browser runtime (Apache 2.0), pinned to agentic-web commit `a54a1e499ad0f8166752795cb13210b87b4eb0e9`.
+- `/site.js`, `/site-actions.js`, `/agent-data.js` — Bob mount, local read-only actions, and data/caveat logic.
+- `/bridge/action-bridge.html`, `/bridge/agent-manifest.json`, `/bridge/bridge-actions.js` — action bridge for other agent sites; shares only public reads with `callerOrigins: ["*"]`.
+- `/jobs.json` — daily listing feed including full descriptions. Platform knowledge is **not** inlined into job records.
+- `/platforms.json` — Mercor, Micro1, Begun, and Terac onboarding, assessment, payout, identity, and difficulty knowledge.
+- `/sector-overview.json` — AI training/annotation work models, pay-model definitions, hiring flow, and red flags.
+- `/listing-caveats.json` — rules for title/body precedence, header vs body pay, unlisted pay, referral/recruiter roles, sensitive artifacts, and credential/hardware warnings.
+
+### Conformance status (Worldwide Agentic Web MVP Profile 0.3)
+
+Implemented against the public-artifact, browser-execution, and pluggable-inference requirements targeted by MVP Profile 0.3. This is an implementation claim, not a formal certification:
+
+- **Portable network:** resolved, data-only Neuro SAN-compatible HOCON/JSON with two agents and explicit read-only tools.
+- **Browser runtime:** official reference browser runtime runs Bob in the visitor's browser, validates the network, enforces peer consent and limits, and exposes the public manifest/network through CORS-enabled GitHub Pages.
+- **Site capabilities:** six read-only local actions (`get_site_facts`, `search_jobs`, `get_job`, `get_platform_info`, `get_sector_overview`, `get_listing_caveats`); no writes, MCP servers, or outbound partner calls. The bridge shares only these public reads.
+- **Inference:** default inference is publisher-funded through a Cloudflare Worker that holds the Nebius Token Factory key as a server-side secret; visitors can instead add their own Nebius key in **AI model settings**, which switches to direct BYOK (`https://api.tokenfactory.eu-south1.nebius.com/v1`). No provider key is present in any published file.
+- **Research basis:** every knowledge field in `platforms.json`, `sector-overview.json`, and `listing-caveats.json` is tagged `verified_source` or `editorial_estimate`; unverified values are `null` with `basis: null`, and verified fields carry source URLs. Research date: `2026-12-22`.
+- **Scope and tone:** the runtime prompt enforces the allowed topic scope and the exact out-of-scope reply `Scope: AIworkboard jobs, platforms, and AI training work only.`
+
+**Known limits / non-claims:**
+
+- GitHub Pages cannot set per-file HTTP CSP headers. Bob publishes no coded tools, so `runtime/sandbox-worker.js` is never invoked; the runtime's coded-tool CSP requirement is not exercised.
+- No public MCP facade is available on a static GitHub Pages host (`agent_mcp.available: false`); this is optional in the profile.
+- The Cloudflare Worker's rate limit is best-effort per Worker isolate; put a spending cap on the Nebius key as the hard budget control.
+- BYOK credentials live in browser storage on the deployed origin, per the reference runtime; visitors can delete saved setups in AI model settings.
+- This is not a third-party audit or formal conformance certification.
+
+### Bob runtime and knowledge checks
+
+```bash
+npm run agent:build   # rebuild public/aiworkboard.network.json + discovery/bridge files
+npm run agent:check   # verify generated artifacts match HOCON + manifest
+npm run agent:test    # Node 22 network, action, caveat, and Worker tests
+npm run build         # Astro build including /bob/, /jobs.json, and static knowledge files
+```
+
+### Cloudflare inference endpoint
+
+The Worker lives in `worker/` and is deployed with Cloudflare’s `cf` CLI. `NEBIUS_API_KEY` is stored only as a Cloudflare Worker secret; `worker/.dev.vars` is gitignored.
+
+```bash
+cp worker/.dev.vars.example worker/.dev.vars   # fill in NEBIUS_API_KEY locally; never commit
+npm run worker:dev                             # local Worker dev server
+printf '%s' "$NEBIUS_API_KEY" | npx cf workers secrets update NEBIUS_API_KEY --worker aiworkboard-bob --type secret_text
+npm run worker:deploy                          # builds and deploys worker/cloudflare.config.ts
+```
+
+The deployed endpoint is `https://aiworkboard-bob.tazzcderq.workers.dev/v1`; it uses `https://api.tokenfactory.eu-south1.nebius.com/v1` and model `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast`. Never place the Nebius key in `agent-manifest.json`, `.hocon`, or any file under `public/`.
 
 ## Platforms and affiliate configuration
 

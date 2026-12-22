@@ -1,0 +1,84 @@
+{
+  "brand": "Bob — AIworkboard Assistant",
+  "networks": [
+    {
+      "name": "aiworkboard",
+      "front_man": "bob",
+      "hocon": "./aiworkboard.network.json",
+      "description": "Ask Bob about current remote AI training, data annotation, and model evaluation jobs on AIworkboard.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Find remote Python jobs on Mercor.",
+        "Show me one-time healthcare projects.",
+        "What legal AI training roles are open right now?",
+        "Give me full details and the apply link for the newest engineering job.",
+        "How hard is Mercor's onboarding and when does it pay?",
+        "Apply to the newest Python job for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://aiworkboard-bob.tazzcderq.workers.dev/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.tokenfactory.eu-south1.nebius.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local page actions only. Other agent sites may call this network with visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "aiworkboard",
+    "front_man": "bob",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#b91c1c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "aiworkboard",
+        "front_man": "bob",
+        "aliases": [
+          "aiworkboard",
+          "bob"
+        ],
+        "url": "aiworkboard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_facts",
+      "search_jobs",
+      "get_job",
+      "get_platform_info",
+      "get_sector_overview",
+      "get_listing_caveats"
+    ]
+  }
+}

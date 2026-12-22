@@ -140,10 +140,10 @@ jobs:
         with:
           ref: main
 
-      - name: Set up Node 20
+      - name: Set up Node 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Configure GitHub Pages
@@ -152,6 +152,12 @@ jobs:
 
       - name: Install Node dependencies
         run: npm ci
+
+      - name: Check Bob agent network artifacts
+        run: npm run agent:check
+
+      - name: Test Bob agent and Cloudflare endpoint
+        run: npm run agent:test
 
       - name: Build Astro site
         run: npm run build

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "aiworkboard",
+      "front_man": "bob",
+      "aliases": [
+        "aiworkboard",
+        "bob"
+      ],
+      "url": "aiworkboard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

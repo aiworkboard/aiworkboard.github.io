@@ -6,4 +6,14 @@ __pycache__/
 .venv/
 venv/
 .env
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+worker/.wrangler/
+.cloudflare/
+worker/.cloudflare/
+worker/.dev.vars
+worker/.dev.vars.*
+!worker/.dev.vars.example
 .DS_Store

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "title": "AI training and data annotation sector overview",
+  "usage": "Load for general questions about work types, pay models, and the hiring process in AI training and annotation. Use platforms.json for platform-specific vetting, onboarding, and payouts, and jobs.json for live listings.",
+  "basis_note": "Every knowledge field under fields is tagged with basis verified_source or editorial_estimate. A null value has basis null.",
+  "fields": {
+    "sector_summary": {
+      "value": "AI training and data work covers human feedback used to build, evaluate, and improve AI models: writing and reviewing prompts, grading model answers, annotating data, red-teaming, coding evaluations, expert interviews and surveys, and domain-specific data collection.",
+      "basis": "editorial_estimate"
+    },
+    "common_work_types": {
+      "value": [
+        "Data annotation and labeling",
+        "Model evaluation, response rating, and red-teaming",
+        "Prompt writing and model output comparison",
+        "Domain expert question answering and review (for example medical, legal, finance, engineering, language)",
+        "Coding and technical task review",
+        "Paid expert interviews, surveys, and research calls",
+        "Transcription, translation, and multilingual evaluation",
+        "Audio, image, video, or robotics data collection and annotation"
+      ],
+      "basis": "editorial_estimate"
+    },
+    "pay_models": {
+      "hourly": {
+        "value": "Compensation for time worked, shown as $X/hr or a range such as $50-$100/hr. Usually tracked with a time tool or approved timesheet.",
+        "basis": "editorial_estimate"
+      },
+      "per_accepted_task": {
+        "value": "Compensation per task, set, submission, or assignment that is accepted or approved. Examples: $20/task, $75/set, or an hourly rate multiplied by a project payout multiple for each approved task.",
+        "basis": "editorial_estimate"
+      },
+      "one_time_flat": {
+        "value": "A single fixed fee for a one-time engagement such as a paid interview, survey, study, call, or micro-project. Not hourly and not paid per accepted task.",
+        "basis": "editorial_estimate"
+      },
+      "unknown": {
+        "value": "Use when neither the card header nor body text makes the pay model clear. State the exact figures found and say the pay model is unclear rather than guessing.",
+        "basis": "editorial_estimate"
+      }
+    },
+    "platform_pay_model_notes": {
+      "value": {
+        "mercor": "Official pay docs describe weekly pay for hourly experts; bonuses, work-trial pay, and referral payouts use separate schedules.",
+        "micro1": "Public expert docs describe semi-monthly payroll for hourly work and approved-task pay for per-task projects; hourly projects use Hubstaff and payroll runs through Deel.",
+        "begun": "Official terms state rates and payment method are set per project and most projects pay on an agreed cycle such as weekly or monthly, or after project completion.",
+        "terac": "Official docs distinguish one-time opportunities, paid after approval, from hourly or per-task project work paid on the project's payout schedule."
+      },
+      "basis": "verified_source",
+      "sources": [
+        "https://talent.docs.mercor.com/how-to/payments",
+        "https://library.micro1.ai/working/deel",
+        "https://library.micro1.ai/working/faqs",
+        "https://begun.com/expert-terms",
+        "https://terac.com/docs/experts/how-to/payments"
+      ]
+    },
+    "typical_hiring_flow": {
+      "value": [
+        "Create a profile and apply or take a platform assessment.",
+        "Complete an AI or human interview and any role-specific assessment.",
+        "Pass identity, background, or credential checks when required.",
+        "Sign a contract and set up payment/tax details.",
+        "Finish project onboarding, then complete tasks and quality review.",
+        "Get paid on the platform or project payout schedule."
+      ],
+      "basis": "editorial_estimate"
+    },
+    "common_red_flags": {
+      "value": [
+        "A recruiter, referral, or placement role presented like hands-on AI training work.",
+        "Pay in the body that differs from the card header, or a card with no clear pay figure.",
+        "Requests to upload tax returns, brokerage/trade histories, bank records, or identity documents before a verified offer.",
+        "Required paid software, specific operating systems, hardware, or licenses not mentioned up front.",
+        "Requests to pay for training, equipment, or access, or to communicate off-platform before onboarding.",
+        "Tasks that ask for AI-generated answers when the platform prohibits AI assistance."
+      ],
+      "basis": "editorial_estimate"
+    },
+    "what_not_to_assume": {
+      "value": [
+        "That the scraped category or region tag is correct for a listing; the title and body text control.",
+        "That a high header rate applies to all work or is hourly.",
+        "That a listing guarantees a project, accepted application, or payout timeline.",
+        "That one platform's onboarding or payout rules apply to another platform."
+      ],
+      "basis": "editorial_estimate"
+    }
+  }
+}

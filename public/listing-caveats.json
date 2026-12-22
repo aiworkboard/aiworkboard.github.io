@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "title": "Listing interpretation caveats",
+  "usage": "Apply these rules to every job search, job detail lookup, pay explanation, and role classification. Compact rules are also attached to listing tool results.",
+  "basis_note": "Every knowledge field under fields is tagged with basis. These are editorial interpretation rules for AIworkboard data, not claims made by the platforms.",
+  "fields": {
+    "title_body_priority": {
+      "value": "Trust the job title and body text over scraped category and region tags. If a tag conflicts with the title or body, follow the title/body and say the tag may be inaccurate.",
+      "basis": "editorial_estimate"
+    },
+    "header_vs_body_pay": {
+      "value": "If the card header pay differs from figures in the body text, state both exact figures and the exact pay model: hourly, per_accepted_task, or one_time_flat. If the model is still unclear, say so.",
+      "basis": "editorial_estimate"
+    },
+    "unlisted_header_pay": {
+      "value": "When the header pay is unlisted or vague, inspect the body text for pay figures and model terms such as per set, per accepted task, per task, flat fee, one-time fee, or referral/placement pay. Never invent a missing amount.",
+      "basis": "editorial_estimate"
+    },
+    "referral_recruiter_rule": {
+      "value": "Distinguish referral, recruiter, placement, commission, or sales roles from hands-on AI training, annotation, evaluation, writing, or expert research work. State which kind of role it is.",
+      "basis": "editorial_estimate"
+    },
+    "sensitive_artifact_rule": {
+      "value": {
+        "warning": "Sensitive-artifact warning: verify the request and warn the visitor before uploading tax returns, tax forms, brokerage/trade histories, account statements, SSNs, or identity records. Share only what is genuinely required.",
+        "terms": [
+          "tax return",
+          "tax returns",
+          "tax filing",
+          "tax form",
+          "w-2",
+          "w-9",
+          "1099",
+          "brokerage account",
+          "brokerage trade",
+          "trade history",
+          "trade histories",
+          "trade confirmation",
+          "portfolio statement",
+          "account statement",
+          "bank statement",
+          "pay stub",
+          "ssn",
+          "social security number",
+          "credit report",
+          "passport",
+          "driver's license"
+        ]
+      },
+      "basis": "editorial_estimate"
+    },
+    "credential_hardware_rule": {
+      "value": {
+        "warning": "Requirement warning: the listing may require a professional credential, license, specific operating system, hardware, camera/microphone, screen sharing, or licensed software. Confirm the visitor has it before applying.",
+        "terms": [
+          "cpa",
+          "cfa",
+          "series 7",
+          "bar license",
+          "medical license",
+          "nursing license",
+          "active license",
+          "licensed clinician",
+          "licensed attorney",
+          "licensed engineer",
+          "professional license",
+          "software license",
+          "licensed software",
+          "bloomberg terminal",
+          "matlab",
+          "windows 10",
+          "windows 11",
+          "windows pc",
+          "macos",
+          "linux",
+          "ubuntu",
+          "gpu",
+          "camera",
+          "microphone",
+          "webcam",
+          "screen share",
+          "screen sharing",
+          "external monitor",
+          "second monitor",
+          "headset",
+          "okta",
+          "insightful"
+        ]
+      },
+      "basis": "editorial_estimate"
+    },
+    "pay_model_detection_terms": {
+      "hourly": {
+        "value": [
+          "per hour",
+          "hourly",
+          "/hr",
+          "/hour",
+          "per hr",
+          "an hour"
+        ],
+        "basis": "editorial_estimate"
+      },
+      "per_accepted_task": {
+        "value": [
+          "per accepted task",
+          "per approved task",
+          "per task",
+          "/task",
+          "per set",
+          "/set",
+          "per assignment",
+          "per accepted",
+          "per approved",
+          "each accepted task",
+          "per completed task",
+          "per approved submission"
+        ],
+        "basis": "editorial_estimate"
+      },
+      "one_time_flat": {
+        "value": [
+          "one-time",
+          "one time",
+          "flat fee",
+          "fixed fee",
+          "paid interview",
+          "paid research interview",
+          "paid survey",
+          "paid study",
+          "per interview",
+          "per survey",
+          "per session",
+          "stipend",
+          "lump sum",
+          "per referral",
+          "per placement",
+          "referral bonus",
+          "placement bonus",
+          "completion bonus",
+          "referral pay",
+          "placement pay",
+          "referral-placement",
+          "referral placement",
+          "commission"
+        ],
+        "basis": "editorial_estimate"
+      }
+    },
+    "referral_detection_terms": {
+      "value": [
+        "referral",
+        "recruiter",
+        "recruiting",
+        "headhunter",
+        "talent acquisition",
+        "placement",
+        "sourcer",
+        "commission",
+        "business development",
+        "sales representative",
+        "account executive",
+        "refer candidates",
+        "refer experts",
+        "place candidates",
+        "place experts"
+      ],
+      "basis": "editorial_estimate"
+    },
+    "hands_on_detection_terms": {
+      "value": [
+        "annotat",
+        "label",
+        "evaluat",
+        "red-team",
+        "red team",
+        "prompt",
+        "data collection",
+        "ai training",
+        "ai trainer",
+        "subject matter expert",
+        "expert",
+        "specialist",
+        "consultant",
+        "analyst",
+        "copywriter",
+        "writer",
+        "reviewer",
+        "evaluator",
+        "trainer",
+        "annotator",
+        "rater",
+        "researcher",
+        "scientist",
+        "developer",
+        "engineer",
+        "architect",
+        "expert reviewer",
+        "quality reviewer",
+        "model evaluation",
+        "model training",
+        "transcrib",
+        "coding",
+        "software engineer",
+        "clinician",
+        "physician",
+        "nurse",
+        "lawyer",
+        "attorney",
+        "accountant",
+        "interview",
+        "survey",
+        "research"
+      ],
+      "basis": "editorial_estimate"
+    }
+  }
+}

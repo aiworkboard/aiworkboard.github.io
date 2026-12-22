@@ -7,11 +7,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "agent:build": "node agent/vendor/agentify-website/scripts/build_network.mjs agent/aiworkboard.hocon --manifest public/agent-manifest.json --runtime public/runtime --out public/aiworkboard.network.json",
+    "agent:check": "node agent/vendor/agentify-website/scripts/build_network.mjs agent/aiworkboard.hocon --manifest public/agent-manifest.json --runtime public/runtime --out public/aiworkboard.network.json --check",
+    "agent:test": "node --test \"tests/agent/*.test.mjs\"",
+    "worker:dev": "npm --prefix worker run dev",
+    "worker:deploy": "npm --prefix worker run deploy"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.18.2",
     "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "cf": "^1.3.0",
+    "wrangler": "^4.176.2"
   }
 }

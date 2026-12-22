@@ -1,0 +1,108 @@
+---
+import '../../styles/bob.css';
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const asset = (path: string): string => `${base}/${String(path).replace(/^\/+/, '')}`;
+const home = `${base}/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bob — AIworkboard Assistant</title>
+    <meta
+      name="description"
+      content="Ask Bob to search remote AI training, data annotation, and model evaluation jobs on AIworkboard. Bob returns grounded listings, pay, and apply links."
+    />
+    <meta name="theme-color" content="#b91c1c" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="canonical" href={new URL('bob/', new URL(base + '/', 'https://aiworkboard.github.io')).href} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline type="module" src={asset('site.js')}></script>
+    <script is:inline src={asset('share.js')}></script>
+  </head>
+  <body>
+    <header class="bob-topbar">
+      <div class="bob-wrap bob-topbar-inner">
+        <a href={home} class="bob-brand" aria-label="AIworkboard home">
+          <span class="bob-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+              <path d="M5 13.2a7 7 0 0114 0v.8H5v-.8z" fill="#ef4444"></path>
+              <path d="M12 6.2v7" stroke="#fca5a5" stroke-width="1.1" stroke-linecap="round"></path>
+              <rect x="2.5" y="13.6" width="19" height="2.8" rx="1.4" fill="#f87171"></rect>
+              <circle cx="12" cy="9.8" r="2.1" fill="#ffffff"></circle>
+              <circle cx="12" cy="9.8" r="1" fill="#dc2626"></circle>
+            </svg>
+          </span>
+          <span class="bob-brand-name">AI<span>workboard</span></span>
+        </a>
+        <a href={home} class="bob-back">Browse all jobs</a>
+      </div>
+    </header>
+
+    <div class="bob-share-bar">
+      <button type="button" data-share-button class="bob-share-button" aria-label="Share this page" title="Share this page">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.5"></circle>
+          <circle cx="6" cy="12" r="2.5"></circle>
+          <circle cx="18" cy="19" r="2.5"></circle>
+          <path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="share-toast" class="bob-share-toast" role="status" aria-live="polite">Link copied</div>
+
+    <main class="bob-wrap bob-main">
+      <section class="bob-hero" aria-labelledby="bob-title">
+        <p class="bob-eyebrow">Open Agentic Web assistant</p>
+        <h1 id="bob-title">Meet <span>Bob</span>, the AIworkboard agent.</h1>
+        <p class="bob-lede">
+          Ask Bob to find remote AI training, data annotation, and model evaluation jobs. He searches live listings,
+          compares roles, and gives you each platform's apply link. Bob cannot apply on your behalf.
+        </p>
+        <div class="bob-facts" aria-label="How Bob works">
+          <span class="bob-pill"><strong>Default inference</strong> included</span>
+          <span class="bob-pill"><strong>Bring your own key</strong> supported</span>
+          <span class="bob-pill"><strong>Read-only</strong> job search</span>
+        </div>
+      </section>
+
+      <section id="assistant" class="bob-assistant" aria-labelledby="assistant-heading">
+        <div class="bob-assistant-head">
+          <h2 id="assistant-heading">Ask Bob</h2>
+          <p class="bob-assistant-note">
+            Bob uses this site's default inference, or add your own Nebius Token Factory key in AI model settings.
+            Your messages and the public job data Bob reads go to the selected LLM provider.
+          </p>
+        </div>
+        <p id="assistant-status" role="status">
+          Connecting Bob… If this message stays, Bob could not load. You can still browse and filter jobs on the board.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <footer class="bob-footer">
+        <p>
+          Bob is a public Open Agentic Web network. Read the
+          <a href={asset('agent-manifest.json')}>agent manifest</a> and
+          <a href={asset('aiworkboard.network.json')}>network definition</a>. Apply links on AIworkboard may be
+          referral links at no extra cost to you.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

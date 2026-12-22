@@ -26,6 +26,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const entries: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
     { loc: full(''), lastmod: latest, changefreq: 'hourly', priority: '1.0' },
+    { loc: full('bob/'), lastmod: latest, changefreq: 'weekly', priority: '0.5' },
   ];
   for (const category of CATEGORIES) {
     entries.push({ loc: full(`roles/${category.slug}/`), lastmod: latest, changefreq: 'daily', priority: '0.8' });
