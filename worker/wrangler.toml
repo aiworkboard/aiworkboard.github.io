@@ -14,4 +14,4 @@ GITHUB_REPO = "aiworkboard/aiworkboard.github.io"
 GITHUB_WORKFLOW = "sync-and-deploy.yml"
 
 [triggers]
-crons = ["0 * * * *"]
+crons = ["30 * * * *"]

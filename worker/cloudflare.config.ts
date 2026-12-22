@@ -7,7 +7,7 @@ export default defineConfig({
 		entrypoint: "src/index.js",
 		workersDev: true,
 		triggers: [
-			triggers.scheduled({ schedule: "0 * * * *" }),
+			triggers.scheduled({ schedule: "30 * * * *" }),
 		],
 		env: {
 			NEBIUS_BASE_URL: bindings.text("https://api.tokenfactory.eu-south1.nebius.com/v1"),

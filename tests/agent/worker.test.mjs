@@ -222,6 +222,12 @@ test('scheduled handler dispatches the sync workflow with the server token', asy
   await withFetchMock(
     async (url, init) => {
       calls.push({ url: String(url), init });
+      if (String(url).includes('/runs?per_page=1')) {
+        return new Response(JSON.stringify({ workflow_runs: [] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
       return new Response(null, { status: 204 });
     },
     async () => {
@@ -235,18 +241,45 @@ test('scheduled handler dispatches the sync workflow with the server token', asy
       );
     },
   );
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
   assert.equal(
     calls[0].url,
-    'https://api.github.com/repos/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/dispatches',
+    'https://api.github.com/repos/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/runs?per_page=1',
   );
-  assert.equal(calls[0].init.method, 'POST');
-  assert.equal(calls[0].init.headers.Authorization, 'Bearer github-test-token');
-  assert.equal(calls[0].init.headers['X-GitHub-Api-Version'], '2022-11-28');
-  assert.deepEqual(JSON.parse(calls[0].init.body), {
+  assert.equal(calls[0].init.method, undefined);
+  assert.equal(calls[1].url, 'https://api.github.com/repos/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/dispatches');
+  assert.equal(calls[1].init.method, 'POST');
+  assert.equal(calls[1].init.headers.Authorization, 'Bearer github-test-token');
+  assert.equal(calls[1].init.headers['X-GitHub-Api-Version'], '2022-11-28');
+  assert.deepEqual(JSON.parse(calls[1].init.body), {
     ref: 'main',
     inputs: { bsky_follow_dry_run: 'false' },
   });
+});
+
+test('scheduled handler skips dispatch when a recent workflow run exists', async () => {
+  const calls = [];
+  await withFetchMock(
+    async (url, init) => {
+      calls.push({ url: String(url), init });
+      return new Response(JSON.stringify({ workflow_runs: [{ created_at: new Date().toISOString() }] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    },
+    async () => {
+      await worker.scheduled(
+        {},
+        env({
+          GITHUB_DISPATCH_TOKEN: 'github-test-token',
+          GITHUB_REPO: 'aiworkboard/aiworkboard.github.io',
+          GITHUB_WORKFLOW: 'sync-and-deploy.yml',
+        }),
+      );
+    },
+  );
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].url, /\/runs\?per_page=1$/);
 });
 
 test('scheduled handler does nothing without a dispatch token', async () => {

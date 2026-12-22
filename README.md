@@ -197,7 +197,7 @@ npm run worker:deploy                          # builds and deploys worker/cloud
 
 The deployed endpoint is `https://aiworkboard-bob.tazzcderq.workers.dev/v1`; it uses `https://api.tokenfactory.eu-south1.nebius.com/v1` and model `deepseek-ai/DeepSeek-V4.1-Flash-1017-fast`. Never place the Nebius key in `agent-manifest.json`, `.hocon`, or any file under `public/`.
 
-The Worker also owns the durable Cloudflare Cron Trigger (`0 * * * *`). Its `scheduled()` handler calls GitHub's workflow-dispatch API for `sync-and-deploy.yml` using the server-side `GITHUB_DISPATCH_TOKEN` secret, so hourly sync and deployment do not depend on GitHub's own cron scheduler:
+The Worker also owns a fallback Cloudflare Cron Trigger (`30 * * * *`). Its `scheduled()` handler checks the latest GitHub workflow run and dispatches `sync-and-deploy.yml` only if no run has started in the last 45 minutes, using the server-side `GITHUB_DISPATCH_TOKEN` secret. This avoids duplicate runs when GitHub’s own `0 * * * *` cron fires and covers missed GitHub schedules:
 
 ```bash
 printf '%s' "$GITHUB_DISPATCH_TOKEN" | npx cf workers secrets update GITHUB_DISPATCH_TOKEN --worker aiworkboard-bob --type secret_text

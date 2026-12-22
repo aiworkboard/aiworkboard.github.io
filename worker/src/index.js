@@ -202,17 +202,28 @@ async function dispatchGitHubWorkflow(env) {
   if (!env.GITHUB_DISPATCH_TOKEN) return;
   const repo = String(env.GITHUB_REPO || 'aiworkboard/aiworkboard.github.io');
   const workflow = String(env.GITHUB_WORKFLOW || 'sync-and-deploy.yml');
+  const headers = {
+    Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'aiworkboard-bob-worker',
+  };
+  const recentResponse = await fetch(
+    `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/runs?per_page=1`,
+    { headers },
+  );
+  if (recentResponse.ok) {
+    const recent = await recentResponse.json();
+    const latest = recent?.workflow_runs?.[0];
+    const age = latest?.created_at ? Date.now() - Date.parse(latest.created_at) : Infinity;
+    if (age < 45 * 60 * 1000) return;
+  }
   const response = await fetch(
     `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,
     {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'aiworkboard-bob-worker',
-      },
+      headers,
       body: JSON.stringify({
         ref: 'main',
         inputs: { bsky_follow_dry_run: 'false' },
