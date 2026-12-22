@@ -4,6 +4,7 @@
 import { assertModelForRouter, normalizeModelName } from "./model.js";
 import { ProviderError } from "./provider-error.js";
 import { ProviderHttpError } from "./provider-http-error.js";
+import { browserNanoCompletion } from "./nano.js";
 
 function hostOf(url) {
   try { return new URL(url).host; } catch { return url || "?"; }
@@ -68,11 +69,12 @@ export class LlmClient {
   // onContentDelta: (text) => void  — streamed natural-language tokens
   async chat({ model, messages, tools, origin, parentSpan, onContentDelta, signal }) {
     model = normalizeModelName(model);
+    const localNano = this.baseUrl === "browser://nano";
     // A real (non-mock) router with no API key: refuse rather than forward the
     // placeholder "demo" to a live provider (which returns a confusing 401). This
     // happens e.g. when a shared/reloaded URL keeps the proxy router but no saved
-    // BYOK profile/key is available in this browser.
-    if (!this.mock && !this.publisherFunded && (!this.apiKey || this.apiKey === "demo")) {
+    // BYOK profile/key is available in this browser. Local Gemini Nano needs no key.
+    if (!this.mock && !this.publisherFunded && !localNano && (!this.apiKey || this.apiKey === "demo")) {
       throw new Error(`An AI provider key is required for ${hostOf(this.baseUrl) || "the configured provider"}. Open ⚙ AI model settings, paste your key, then select Save and start. Your key stays in this browser and is sent only to the configured provider.`);
     }
     assertModelForRouter(model, this.mock, hostOf(this.baseUrl));
@@ -83,7 +85,7 @@ export class LlmClient {
       mock: this.mock,
       routerHost: hostOf(this.baseUrl),
       endpoint: `${this.baseUrl}/chat/completions`,
-      keySource: this.publisherFunded ? "none: paid for by this site" : this.apiKey ? "local BYOK (not shown)" : "none",
+      keySource: localNano ? "none: runs on this device" : this.publisherFunded ? "none: paid for by this site" : this.apiKey ? "local BYOK (not shown)" : "none",
       toolNames: (tools || []).map((t) => t.function.name),
     });
 
@@ -98,6 +100,28 @@ export class LlmClient {
     }
 
     try {
+      if (localNano) {
+        signal?.throwIfAborted?.();
+        const result = await browserNanoCompletion(messages, tools, {
+          signal,
+          onProgress: (fraction) => this.trace?.update(span, { downloadProgress: Math.round(fraction * 100) }),
+        });
+        if (result.content) {
+          onContentDelta?.(result.content);
+          this.trace?.update(span, { streamChunk: result.content });
+        }
+        this.trace?.end(span, {
+          finishReason: result.finishReason,
+          contentChars: result.content.length,
+          toolCalls: result.toolCalls.map((t) => t.function.name),
+          usage: result.usage,
+          mock: false,
+          verifiedReal: true,
+          respModel: result.model,
+          routeKind: "browser-nano",
+        });
+        return result;
+      }
       if (this.baseUrl === "browser://mock") {
         signal?.throwIfAborted?.();
         const result = browserMockCompletion(messages, tools);

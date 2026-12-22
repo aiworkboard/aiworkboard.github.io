@@ -27,6 +27,7 @@ import { createTurnStatusController } from "./turn-status.js";
 import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";
+import { nanoAvailability } from "./nano.js";
 import { InUseLine } from "./in-use-line.js";
 import { EnterKey } from "./enter-key.js";
 import { isPublisherFundedRouter } from "./engine.js";
@@ -35,6 +36,18 @@ import { trustedHtml } from "./trusted-types.js";
 export const AI_MODEL_SETTINGS_LABEL = "AI model settings";
 export const API_KEY_HELP_URL = "https://ai.google.dev/gemini-api/docs/api-key";
 export const API_KEY_PROVIDERS = [
+  // Optional on-device inference through Chrome's built-in Gemini Nano. It needs no
+  // API key and sends nothing over the network; the synthetic key only lets the
+  // existing form/profile code tell this setup apart from an empty BYOK form.
+  {
+    name: "Gemini Nano (local)",
+    keyUrl: "#",
+    router: "browser://nano",
+    model: "gemini-nano",
+    keyPrefixes: ["local-nano-"],
+    accessNote: "On-device · no key",
+    local: true,
+  },
   // First, because sites built with the agentify-website skill use hosted Otari by default.
   // Only hosted Otari keys start with "otk_". A self-hosted Otari's keys start with "tk-"
   // and belong to the visitor's own Otari, so they are not matched here. The Connect with
@@ -303,6 +316,8 @@ fieldset.ns-w-row{min-width:0;margin:0;padding:0;border:0}
 .ns-key-providers{display:flex;flex-wrap:wrap;gap:6px}
 .ns-key-providers a{padding:6px 9px;border:1px solid var(--ns-primary,#2563eb);border-radius:6px;color:var(--ns-primary,#2563eb);font-weight:600;text-decoration:none;background:var(--ns-panelbg,#fff)}
 .ns-key-providers small{display:block;color:var(--ns-muted,#777);font-size:10px;font-weight:400;margin-top:2px}
+.ns-local-providers{margin:2px 0 8px;font-size:12px;color:var(--ns-muted,#777)}
+.ns-local-providers .ns-key-providers{margin-top:6px}
 .ns-in-use{font-size:12px;font-weight:600;color:var(--ns-fg,#333);overflow-wrap:anywhere}
 .ns-start-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ns-start-actions button{align-self:center}
@@ -359,7 +374,13 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   // the fixed shell have no such slot, so their settings stay beneath the chat.
   const settingsSlot = composed ? root.querySelector('[data-ns-slot="settings"]') : null;
   let providerLinksHtml = "";
+  let localProviderLinksHtml = "";
   for (const provider of providerButtons()) {
+    if (provider.local) {
+      localProviderLinksHtml += `
+        <a href="#" data-ns-provider="${escapeHtml(provider.name)}" data-router="${escapeHtml(provider.router)}" data-model="${escapeHtml(provider.model)}">${escapeHtml(provider.name)}<small>${escapeHtml(provider.accessNote)}</small></a>`;
+      continue;
+    }
     // Where the Connect button works, it is how a visitor adds OpenRouter, so OpenRouter
     // gets no second button that opens its keys page.
     if (canConnect && provider.name === OpenRouterConnect.NAME) continue;
@@ -370,6 +391,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const settingsBodyHtml = `
     <div class="ns-settings-body">
       <div class="ns-in-use" id="ns-in-use"></div>
+      ${localProviderLinksHtml ? `<div class="ns-local-providers"><span>Run on this device, no key:</span><div class="ns-key-providers">${localProviderLinksHtml}</div></div>` : ""}
       <label>Saved setup <select id="ns-profile"></select></label>
       <div class="ns-key-help"${needsByok ? "" : " hidden"}>
         <strong>Don't have an API key?</strong>
@@ -1242,6 +1264,11 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   );
   const refreshHint = () => {
     const hasKey = keyEl.value.trim().length > 0;
+    if (routerEl.value.trim() === "browser://nano") {
+      hintEl.className = "ns-hint";
+      hintEl.textContent = "Gemini Nano runs on this device in Chrome. No key is sent anywhere.";
+      return;
+    }
     if (hasKey && isMockRouter(routerEl.value.trim())) {
       hintEl.className = "ns-hint warn";
       hintEl.textContent = `⚠ This router is the MOCK (ignores your key). It will be switched to the real proxy ${byokRouter || ""} when you save.`;
@@ -1269,7 +1296,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     refreshHint();
   };
   const fetchAvailableModels = async (router, key) => {
-    if (!router || isMockRouter(router)) return null;
+    if (!router || isMockRouter(router) || router.startsWith("browser://")) return null;
     // The model check must not send a visitor's key to the router this site pays for.
     if (key && isPublisherFundedRouter(manifest, router)) return null;
     try {
@@ -1422,9 +1449,26 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     refreshHint();
   });
   providerLinks.forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", async (event) => {
       const provider = API_KEY_PROVIDERS.find((candidate) => candidate.name === link.dataset.nsProvider);
       if (!provider) return;
+      if (provider.local) {
+        event.preventDefault();
+        keyEl.value = "local-nano-chrome";
+        formProvider = provider;
+        const availability = await nanoAvailability();
+        let message;
+        if (availability.status === "available") {
+          message = "Gemini Nano is ready on this device. Select Save and start; no key is needed.";
+        } else if (availability.status === "downloadable" || availability.status === "downloading") {
+          message = "Gemini Nano will download to this device on first use (one-time). Select Save and start; no key is needed.";
+        } else {
+          message = `Gemini Nano isn't available in this browser (${availability.reason}). You can still select it, or use this site's default or your own provider key.`;
+        }
+        applyProviderDefaults(provider, message);
+        refreshKeyHelp();
+        return;
+      }
       // A key recognized as another provider's must not be sent to this provider.
       const keyProvider = providerForApiKey(keyEl.value.trim());
       if (keyProvider && keyProvider !== provider) keyEl.value = "";
