@@ -181,7 +181,7 @@ Implemented against the public-artifact, browser-execution, and pluggable-infere
 
 ### Procurement demo (separate origin)
 
-A mock buyer-side **Open Agentic Web procurement** entry page is live at **`https://isgudtek.github.io/procurement/`** (source: `github.com/isgudtek/procurement`). It runs on a different GitHub Pages origin from AIworkboard and is intended as an entry landing page option for the challenge:
+A mock buyer-side **Open Agentic Web procurement** entry page is live at **`https://isgudtek.github.io/procurement/`** (source: `github.com/isgudtek/procurement`). It runs on a different GitHub Pages origin from AIworkboard and is intended as an entry landing page option for the challenge. `https://aiworkboard.github.io/procurement/` redirects to it. The page:
 
 - The procurement agent `procurement_agent` has one remote provider tool, `https://aiworkboard.github.io/aiworkboard` (only provider in this build), plus local read action `website_get_procurement_state`.
 - It calls the live AIworkboard network after the visitor approves the consent card, compares grounded offers, and places job-detail/apply links in an **Apply handoff** panel. The visitor must press **Accept & open apply link**; nothing is submitted automatically.
