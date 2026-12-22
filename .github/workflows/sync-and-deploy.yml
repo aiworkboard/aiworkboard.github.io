@@ -2,8 +2,8 @@ name: Sync jobs and deploy to GitHub Pages
 
 on:
   schedule:
-    # Hourly, at :52 UTC (60-minute refresh, starting from now for testing)
-    - cron: '52 * * * *'
+    # Hourly at the top of the hour UTC
+    - cron: '0 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
