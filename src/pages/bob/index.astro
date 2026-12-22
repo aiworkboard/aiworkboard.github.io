@@ -131,5 +131,96 @@ const home = `${base}/`;
         }
       })();
     </script>
+    <script is:inline>
+      (() => {
+        const SKIP = new Set(['A', 'CODE', 'PRE', 'SCRIPT', 'STYLE', 'TEXTAREA', 'BUTTON', 'INPUT', 'SELECT', 'OPTION']);
+        const LINK_PATTERN = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+)/g;
+        let queued = false;
+
+        const linkifyText = (text) => {
+          if (!/https?:\/\//.test(text)) return null;
+          LINK_PATTERN.lastIndex = 0;
+          let match;
+          let last = 0;
+          let changed = false;
+          const fragment = document.createDocumentFragment();
+          while ((match = LINK_PATTERN.exec(text))) {
+            changed = true;
+            if (match.index > last) fragment.append(document.createTextNode(text.slice(last, match.index)));
+            let label = match[1];
+            let href = match[2];
+            let trailing = '';
+            if (!label) {
+              href = match[3].replace(/[.,;:!?]+$/, '');
+              trailing = match[3].slice(href.length);
+              label = href;
+            }
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = label;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            fragment.append(link);
+            if (trailing) fragment.append(document.createTextNode(trailing));
+            last = match.index + match[0].length;
+          }
+          if (!changed) return null;
+          if (last < text.length) fragment.append(document.createTextNode(text.slice(last)));
+          return fragment;
+        };
+
+        const linkifyMessage = (message) => {
+          const root = message.querySelector('.ns-rich') || message;
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          const nodes = [];
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (!node.nodeValue || !/https?:\/\//.test(node.nodeValue)) continue;
+            let parent = node.parentElement;
+            let skip = false;
+            while (parent && parent !== root.parentElement) {
+              if (SKIP.has(parent.tagName)) {
+                skip = true;
+                break;
+              }
+              parent = parent.parentElement;
+            }
+            if (!skip) nodes.push(node);
+          }
+          for (const node of nodes) {
+            if (!node.isConnected) continue;
+            const fragment = linkifyText(node.nodeValue);
+            if (fragment) node.replaceWith(fragment);
+          }
+        };
+
+        const process = () => {
+          queued = false;
+          document.querySelectorAll('#ns-msgs .ns-msg.bot').forEach(linkifyMessage);
+        };
+
+        const schedule = () => {
+          if (queued) return;
+          queued = true;
+          window.setTimeout(process, 140);
+        };
+
+        const start = () => {
+          const list = document.querySelector('#ns-msgs');
+          if (!list) {
+            window.setTimeout(start, 100);
+            return;
+          }
+          new MutationObserver(schedule).observe(list, { childList: true, subtree: true, characterData: true });
+          schedule();
+        };
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', start, { once: true });
+        } else {
+          start();
+        }
+      })();
+    </script>
   </body>
 </html>

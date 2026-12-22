@@ -333,6 +333,19 @@ body {
   overflow-wrap: break-word;
 }
 
+#agent-app .ns-msgs .ns-msg.bot a {
+  color: var(--bob-red);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+#agent-app .ns-msgs .ns-msg.bot a:hover {
+  color: var(--bob-red-dark);
+}
+
 #agent-app .ns-consent-actions {
   flex-wrap: wrap;
 }
