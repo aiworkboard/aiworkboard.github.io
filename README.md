@@ -104,7 +104,7 @@ scraper/validate_links.py               Affiliate-link + redirect validation (jo
 scraper/weekly_digest.py                Builds the Markdown release digest
 scraper/requirements.txt                Python dependencies
 src/data/jobs.json                      Flat JSON job store (newest first)
-src/data/bsky_state.json                IDs already posted to Bluesky
+src/data/bsky_state.json                Actually published job IDs and last-posted times for Bluesky rotation
 src/data/bsky_follow_state.json         Bluesky follow progress and attempted DIDs
 src/layouts/BaseLayout.astro            Shared navigation, SEO, affiliate disclosure, footer
 src/pages/index.astro                   Homepage with search, filters, and quick browse
@@ -148,7 +148,7 @@ Bob is the standalone, customer-facing agent at **`/bob/`**. Existing board page
 - `/agent-manifest.json` — manifest with network `aiworkboard`, front agent `bob`, publisher-funded default inference, BYOK route, closed peer policy, and read-only action catalog.
 - `/aiworkboard.network.json` — resolved data-only network with two agents: `bob` (front) and `job_detail_agent` (full listing detail specialist).
 - `/links.json`, `/agent-mcp.json`, `/.well-known/nsdeploy.json`, `/.well-known/nsdeploy-agent.json` — peer/discovery metadata.
-- `/runtime/` — unmodified copy of the official `agentify-website` browser runtime (Apache 2.0), pinned to agentic-web commit `a54a1e499ad0f8166752795cb13210b87b4eb0e9`.
+- `/runtime/` — copy of the official `agentify-website` browser runtime (Apache 2.0), pinned to agentic-web commit `a54a1e499ad0f8166752795cb13210b87b4eb0e9`, plus local additions for the optional **Gemini Nano (local)** provider (`nano.js`, with hooks in `llm.js`, `ui.js`, and `in-use-line.js`). Core network/action behavior is unchanged.
 - `/site.js`, `/site-actions.js`, `/agent-data.js` — Bob mount, local read-only actions, and data/caveat logic.
 - `/bridge/action-bridge.html`, `/bridge/agent-manifest.json`, `/bridge/bridge-actions.js` — action bridge for other agent sites; shares only public reads with `callerOrigins: ["*"]`.
 - `/jobs.json` — daily listing feed including full descriptions. Platform knowledge is **not** inlined into job records.
@@ -164,6 +164,8 @@ Implemented against the public-artifact, browser-execution, and pluggable-infere
 - **Browser runtime:** official reference browser runtime runs Bob in the visitor's browser, validates the network, enforces peer consent and limits, and exposes the public manifest/network through CORS-enabled GitHub Pages.
 - **Site capabilities:** six read-only local actions (`get_site_facts`, `search_jobs`, `get_job`, `get_platform_info`, `get_sector_overview`, `get_listing_caveats`); no writes, MCP servers, or outbound partner calls. The bridge shares only these public reads.
 - **Inference:** default inference is publisher-funded through a Cloudflare Worker that holds the Nebius Token Factory key as a server-side secret; visitors can instead add their own Nebius key in **AI model settings**, which switches to direct BYOK (`https://api.tokenfactory.eu-south1.nebius.com/v1`). No provider key is present in any published file.
+- **Local Gemini Nano:** **Gemini Nano (local)** appears under **AI model settings** on `/bob/` (router `browser://nano`). It uses Chrome's built-in Prompt API (`window.LanguageModel`) on-device with no API key and no network inference call; it handles the same tool-calling loop (including Bob's `search_jobs` / `get_job` actions). Availability and one-time model download depend on the visitor's Chrome build; the default Worker and BYOK options remain available.
+- **Stage 1 conformance:** `node <agentic-web>/conformance/check_site.mjs https://aiworkboard.github.io/bob/` returns **PASS** on the live site, including a real-model request (`page.real_request: made, 200`). The page advertises `/agent-manifest.json` with `<link rel="agent-manifest">` so `/bob/` works as the submission URL.
 - **Research basis:** every knowledge field in `platforms.json`, `sector-overview.json`, and `listing-caveats.json` is tagged `verified_source` or `editorial_estimate`; unverified values are `null` with `basis: null`, and verified fields carry source URLs. Research date: `2026-12-22`.
 - **Scope and tone:** the runtime prompt enforces the allowed topic scope and the exact out-of-scope reply `Scope: AIworkboard jobs, platforms, and AI training work only.`
 
@@ -171,9 +173,20 @@ Implemented against the public-artifact, browser-execution, and pluggable-infere
 
 - GitHub Pages cannot set per-file HTTP CSP headers. Bob publishes no coded tools, so `runtime/sandbox-worker.js` is never invoked; the runtime's coded-tool CSP requirement is not exercised.
 - No public MCP facade is available on a static GitHub Pages host (`agent_mcp.available: false`); this is optional in the profile.
+- Gemini Nano (local) is browser/device dependent (Chrome Prompt API; the model may need a one-time download). Other browsers and unsupported Chrome builds get a clear message and can use the publisher-funded Worker or their own provider key.
+- The Cloudflare Worker allowlist now includes `https://isgudtek.github.io` for the separate procurement demo, so its publisher-funded default inference uses the same Worker; BYOK keys are sent directly to the visitor's chosen provider.
 - The Cloudflare Worker's rate limit is best-effort per Worker isolate; put a spending cap on the Nebius key as the hard budget control.
 - BYOK credentials live in browser storage on the deployed origin, per the reference runtime; visitors can delete saved setups in AI model settings.
 - This is not a third-party audit or formal conformance certification.
+
+### Procurement demo (separate origin)
+
+A mock buyer-side **Open Agentic Web procurement** entry page is live at **`https://isgudtek.github.io/procurement/`** (source: `github.com/isgudtek/procurement`). It runs on a different GitHub Pages origin from AIworkboard and is intended as an entry landing page option for the challenge:
+
+- The procurement agent `procurement_agent` has one remote provider tool, `https://aiworkboard.github.io/aiworkboard` (only provider in this build), plus local read action `website_get_procurement_state`.
+- It calls the live AIworkboard network after the visitor approves the consent card, compares grounded offers, and places job-detail/apply links in an **Apply handoff** panel. The visitor must press **Accept & open apply link**; nothing is submitted automatically.
+- Default inference uses the same publisher-funded Worker; **Gemini Nano (local)** is available under AI model settings, along with BYOK.
+- Stage 1 check: `node <agentic-web>/conformance/check_site.mjs https://isgudtek.github.io/procurement/` returns **PASS** on the live site, including a real-model request (`page.real_request: made, 200`).
 
 ### Bob runtime and knowledge checks
 
@@ -217,10 +230,11 @@ All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Pl
 | Terac | `append_param` | `ref=56cf2446` appended to each Terac job URL; site links use `https://terac.com/refer/56cf2446` | Each Terac opportunity page |
 
 - `append_param` keeps the destination path and existing query string, then adds or replaces the configured parameters.
-- `gateway` sends Apply clicks through a tracked landing URL while the original listing URL is preserved in `source_url`. Turing (currently hidden) also supports inner-page params baked into `source_url` as a fallback. For `append_param` platforms, tracking is applied to both `apply_url` and `source_url`.
+- `gateway` sends Apply clicks through a tracked landing URL while the original listing URL is preserved in `source_url`. For `append_param` platforms, tracking is applied to both `apply_url` and `source_url`.
+- **Turing (currently hidden):** `https://work.turing.com/r/EFXGo4N5hT` is a job-specific referral page for job `62136` / public code `0ckz64Ia0ZUs`, not a generic referral code. Public Turing job URLs need `jobCode` (`/jobs?jobCode=<jobCode>`); per-job referral links are generated by authenticated `GET /api/referrals/link?jobId=<id>` (401 unauthenticated). Re-enable only after adding an authenticated referral-link session, caching `jobId → referralURL`, checking each link resolves to the same job, and hiding jobs without a tracked link.
 - Tracking codes are only ever applied to their own platform domains.
 - `scraper/validate_links.py` runs automatically before commit and before deploy: it checks every job's `apply_url`/`source_url` host and affiliate params, verifies rendered site links, verifies every `/j/<code>/` redirect targets a tracked apply URL, and can run a browser smoke test on a Mercor role (`--live`) confirming the referral param survives and `mercor-attribution-store` is set.
-- Turing is temporarily hidden from the active platform list, jobs feed, filters, and generated pages while its affiliate attribution is being fixed; its config, affiliate settings, and scraper code remain in the repo for re-enabling.
+- Turing is temporarily hidden from the active platform list, jobs feed, filters, and generated pages while its affiliate attribution is being fixed; its config, affiliate settings, and scraper code remain in the repo for re-enabling. See the Turing affiliate findings above.
 - Platforms removed from `PLATFORM_ORDER` are automatically hidden from README tables, platform metadata, jobs, and generated pages.
 
 ## Scraper sources
@@ -232,7 +246,7 @@ All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Pl
 | Begun | Public featured opportunities API at `pollen.begun.com/agent/opportunities/featured`, sampled across multiple requests to collect rotating listings, Playwright fallback. |
 | Terac | Public tRPC endpoints `opportunityListing.listPublicListings` and `opportunityListing.getAdvertisedRates`, Playwright fallback. |
 
-Turing (`work.turing.com/api/jobs/all`) is still implemented and configured but excluded from `PLATFORM_ORDER` until its affiliate attribution is fixed.
+Turing (`work.turing.com/api/jobs/all`) is still implemented and configured but excluded from `PLATFORM_ORDER` until per-job authenticated referral links replace the job-specific gateway link.
 
 See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 

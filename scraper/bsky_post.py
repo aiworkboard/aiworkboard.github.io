@@ -459,7 +459,6 @@ def main() -> int:
         return 0
 
     code_map = build_code_map(jobs)
-    current_ids = {str(job["id"]) for job in jobs}
     state, state_exists = load_state()
     published: set[str] = set(state.get("published_ids") or set())
     last_posted: dict[str, str] = dict(state.get("last_posted") or {})
@@ -494,7 +493,7 @@ def main() -> int:
 
     if not candidates:
         if migrated and not dry_run:
-            save_state(published & current_ids, {key: value for key, value in last_posted.items() if key in current_ids})
+            save_state(published, last_posted)
         print("No eligible jobs to publish to Bluesky.", flush=True)
         return 0
 
@@ -543,8 +542,8 @@ def main() -> int:
 
     now_iso = now.isoformat().replace("+00:00", "Z")
     chosen_ids = {str(job["id"]) for job in chosen}
-    updated_published = (published | chosen_ids) & current_ids
-    updated_last_posted = {key: value for key, value in last_posted.items() if key in current_ids}
+    updated_published = published | chosen_ids
+    updated_last_posted = dict(last_posted)
     for job_id in chosen_ids:
         updated_last_posted[job_id] = now_iso
     save_state(updated_published, updated_last_posted)
