@@ -1,0 +1,316 @@
+# AIworkboard
+
+<!-- JOBS:START -->
+### Top 25 Highest-Paying Remote Engineering & Coding Jobs
+
+**[Open the full searchable job board →](https://aiworkboard.github.io/)**
+
+Ranked by hourly-equivalent pay. Apply links go directly to each platform with tracking applied.
+
+| Role | Platform | Pay | Apply |
+| --- | --- | --- | --- |
+| [Research Scientist - Computer Science & Computational Physics](https://jobs.micro1.ai/post/19dd49c8-27c4-4fd7-a171-6f7626c17de1?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$400/hr | [Apply →](https://jobs.micro1.ai/post/19dd49c8-27c4-4fd7-a171-6f7626c17de1?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Software Engineering Specialist](https://jobs.micro1.ai/post/fc08b8a4-7728-4ddd-b6ab-c017d63607d0?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$300/hr | [Apply →](https://jobs.micro1.ai/post/fc08b8a4-7728-4ddd-b6ab-c017d63607d0?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Data Science Specialist](https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $150–$300/hr | [Apply →](https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Software Engineer](https://jobs.micro1.ai/post/900aaacc-103e-4774-98c8-a359124611d8?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $240–$280/hr | [Apply →](https://jobs.micro1.ai/post/900aaacc-103e-4774-98c8-a359124611d8?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Data Scientist](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $240–$280/hr | [Apply →](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Insurance Distribution Market Expert – Paid Research Interview](https://work.mercor.com/jobs/list_AAABod-ddE8TIdVeFnNC-5qt?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $555/task | [Apply →](https://work.mercor.com/jobs/list_AAABod-ddE8TIdVeFnNC-5qt?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Sensors, Electronics, and Communications SME](https://jobs.micro1.ai/post/2b318f58-1f19-413f-b0b4-a2c340644c5e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $80–$250/hr | [Apply →](https://jobs.micro1.ai/post/2b318f58-1f19-413f-b0b4-a2c340644c5e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Rust Architect / Backend Developer](https://jobs.micro1.ai/post/6f83d131-cbf2-4817-a66f-99e05104eb47?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$250/hr | [Apply →](https://jobs.micro1.ai/post/6f83d131-cbf2-4817-a66f-99e05104eb47?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Machine Learning Engineer Talent Network](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $70–$250/hr | [Apply →](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Cybersecurity Research Expert – Offensive Security & Vulnerability Research](https://work.mercor.com/jobs/list_AAABn8s_5pBqtFNJEKBJyrdM?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200–$250/hr | [Apply →](https://work.mercor.com/jobs/list_AAABn8s_5pBqtFNJEKBJyrdM?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [AFSIM Engineer](https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $120–$250/hr | [Apply →](https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Independent Insurance Agency Owner / Principal – Paid Research Interview](https://work.mercor.com/jobs/list_AAABod-dElqtLbA4E_dJTov0?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $450/task | [Apply →](https://work.mercor.com/jobs/list_AAABod-dElqtLbA4E_dJTov0?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Senior Mechanical Design Engineer, Robotics Machined Components](https://jobs.micro1.ai/post/e482f83a-5df2-4982-aefa-d8c6afec173e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$200/hr | [Apply →](https://jobs.micro1.ai/post/e482f83a-5df2-4982-aefa-d8c6afec173e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Senior Mechanical Design Engineer — Automotive, Machined Parts and GD&T](https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$200/hr | [Apply →](https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Senior Mechanical Design Engineer - Consumer Electronics](https://jobs.micro1.ai/post/6636ac1f-eae3-472d-827a-aaf8ac136413?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$200/hr | [Apply →](https://jobs.micro1.ai/post/6636ac1f-eae3-472d-827a-aaf8ac136413?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Legacy Codebase Migration Expert](https://work.mercor.com/jobs/list_AAABoCl905TW9jWTfs9Oh44S?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoCl905TW9jWTfs9Oh44S?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Infrastructure / Site Reliability Engineer (SRE)](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Full Stack Engineer](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) |
+| [Environment Engineer: AI Agent Evaluation](https://work.mercor.com/jobs/list_AAABoonmh9Obk1B9yzVP0oAV?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoonmh9Obk1B9yzVP0oAV?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Cyber Engineer (3+ Years Experience)](https://work.mercor.com/jobs/list_AAABod-XpCFXW1KhVe9F8pnR?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $400/task | [Apply →](https://work.mercor.com/jobs/list_AAABod-XpCFXW1KhVe9F8pnR?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [AI-Native Software Engineer, Paid Expert Panel](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) |
+| [AI Engineer](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) |
+| [Agency Management System Administrator / Technology Lead – Paid Research Interview](https://work.mercor.com/jobs/list_AAABod-dMPPOOMe1VJBKc7YT?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $380/task | [Apply →](https://work.mercor.com/jobs/list_AAABod-dMPPOOMe1VJBKc7YT?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Mechanical Design Engineer — Semiconductor & Vacuum Hardware](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Mechanical Design Engineer — Robotics CNC Parts (Remote)](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+
+Showing the 25 highest-paying of 218 open engineering & coding roles. [See all 218 roles →](https://aiworkboard.github.io/#jobs)
+
+_Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
+<!-- JOBS:END -->
+
+<!-- README:TOP:START -->
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-851-indigo)](https://aiworkboard.github.io/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://aiworkboard.github.io/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://aiworkboard.github.io/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://aiworkboard.github.io/) [![Sync and deploy](https://github.com/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/aiworkboard/aiworkboard.github.io/blob/main/LICENSE)
+
+A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.
+
+## Platform Pay Rates & Quick Apply
+
+| Platform | Typical pay | Open roles | Company hub | Quick apply |
+| --- | --- | --- | --- | --- |
+| **Mercor** | $20–$100+/hr | 353 | [View Mercor roles →](https://aiworkboard.github.io/company/mercor/) | [Apply on Mercor →](https://mercor.com/?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| **Micro1** | $15–$80/hr | 385 | [View Micro1 roles →](https://aiworkboard.github.io/company/micro1/) | [Apply on Micro1 →](https://micro1.ai/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| **Begun** | $18–$75/hr | 65 | [View Begun roles →](https://aiworkboard.github.io/company/begun/) | [Apply on Begun →](https://app.begun.com/refer/4pwfp1djufvv) |
+| **Terac** | $20–$200/hr | 48 | [View Terac roles →](https://aiworkboard.github.io/company/terac/) | [Apply on Terac →](https://terac.com/refer/56cf2446) |
+
+## Free Developer JSON & RSS Feeds
+
+Build on top of the board with these free, public endpoints:
+
+- **Live searchable site:** [https://aiworkboard.github.io/](https://aiworkboard.github.io/)
+- **JSON feed:** [https://raw.githubusercontent.com/aiworkboard/aiworkboard.github.io/main/src/data/jobs.json](https://raw.githubusercontent.com/aiworkboard/aiworkboard.github.io/main/src/data/jobs.json)
+- **RSS feed:** [https://aiworkboard.github.io/feed.xml](https://aiworkboard.github.io/feed.xml)
+
+```bash
+# Pull the latest jobs and inspect the first three
+curl -s https://raw.githubusercontent.com/aiworkboard/aiworkboard.github.io/main/src/data/jobs.json | jq '.[0:3]'
+
+# Or subscribe to the RSS feed
+curl -s https://aiworkboard.github.io/feed.xml
+```
+
+_Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
+
+Last sync: Dec 22, 2026 10:26 UTC · 851 active jobs across 4 platforms.
+<!-- README:TOP:END -->
+
+## What this project does
+
+- Scrapes four AI data platforms (Mercor, Micro1, Begun, Terac) using public APIs and Playwright where a browser is required.
+- Deduplicates listings, auto-tags each role into a category and region, captures a brief plain-text offer description, and bundles affiliate tracking into every apply URL.
+- Stores all listings in `src/data/jobs.json` with no database or paid infrastructure, ordered **newest first** using a preserved `posted_at` timestamp.
+- Drops listings that have not been re-verified for 72 hours so stale jobs do not linger.
+- Publishes the newest jobs to Bluesky at every update (when new listings exist) with clickable short links on the site (`/j/<code>/`) that redirect to the tracked affiliate apply URL.
+- Follows up to 25 new relevant AI-work experts on Bluesky per 60-minute run (configurable, skips already-followed/noise accounts, and saves progress in `src/data/bsky_follow_state.json`).
+- Builds a static Astro + Tailwind CSS site with live client-side search, shareable search URLs (`?q=&platform=&role=&region=`), the results grid directly under the search box, filtering, pagination, programmatic SEO pages for roles, locations, companies and popular search keywords, plus an RSS feed at `/feed.xml`.
+- Generates indexable job detail pages with schema.org `JobPosting` JSON-LD, a dynamic `sitemap.xml`, `robots.txt`, and automatically pings IndexNow after every deployment for faster search discovery. MIT licensed.
+- Regenerates the README fresh job table first (Top 25 Highest-Paying Engineering & Coding roles), followed by the live badges, platform pay/hub table, and developer feed section on every 60-minute sync.
+- Publishes a weekly GitHub Release digest of the top 15 highest-paying jobs every Monday at 09:00 UTC.
+- Runs on GitHub Actions on a `52 * * * *` schedule (every 60 minutes), commits refreshed data and README, and deploys `dist/` to GitHub Pages.
+
+## Repository layout
+
+```text
+.github/workflows/sync-and-deploy.yml   Scheduled scrape, Bluesky post, commit, build, deploy
+.github/workflows/bsky-post.yml         Manual Bluesky post test (force / dry-run inputs)
+.github/workflows/bsky-follow.yml       Manual Bluesky follow test (count / dry-run inputs)
+.github/workflows/weekly-digest.yml     Monday top-15 release digest via gh release create
+scraper/config.py                       Platform, endpoint, feed, and affiliate configuration
+scraper/scraper.py                      Scrapers, normalization, newest ordering, README generator
+scraper/bsky_post.py                    Newest-jobs Bluesky poster with facets + state
+scraper/bsky_follow.py                  Scores and follows relevant Bluesky experts
+scraper/validate_links.py               Affiliate-link + redirect validation (jobs, dist, live)
+scraper/weekly_digest.py                Builds the Markdown release digest
+scraper/requirements.txt                Python dependencies
+src/data/jobs.json                      Flat JSON job store (newest first)
+src/data/bsky_state.json                IDs already posted to Bluesky
+src/data/bsky_follow_state.json         Bluesky follow progress and attempted DIDs
+src/layouts/BaseLayout.astro            Shared navigation, SEO, affiliate disclosure, footer
+src/pages/index.astro                   Homepage with search, filters, and quick browse
+src/pages/feed.xml.ts                   Static RSS 2.0 feed of the latest jobs
+src/pages/jobs/[id].astro               Indexable job detail page with JobPosting JSON-LD
+src/pages/j/[code].astro                Short redirect links to tracked affiliate apply URLs
+src/pages/sitemap.xml.ts                Dynamic sitemap (home, roles, locations, companies, keywords, jobs)
+src/pages/robots.txt.ts                 Robots.txt with sitemap + redirect-page rules
+scraper/indexnow_ping.py                Automatic IndexNow ping after each deploy
+src/pages/roles/[category].astro        Role category landing pages
+src/pages/location/[region].astro       Region landing pages
+src/pages/company/[platform].astro      Company profile pages
+src/pages/search/[slug].astro           Programmatic keyword search pages (3+ matches)
+src/utils/taxonomy.ts                   Slugs, metadata, categories, regions, platforms, keywords
+README.md                               Auto-updated README (top block + job table)
+```
+
+## Platforms and affiliate configuration
+
+All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Platform website links in the site taxonomy use the same tracked destinations.
+
+| Platform | Mode | Tracking | Destination |
+| --- | --- | --- | --- |
+| Mercor | `append_param` | `referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4`, `utm_campaign=platform`, `utm_medium=info_modal`, `utm_source=referral` | Each Mercor job URL |
+| Micro1 | `append_param` | `referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984`, `utm_source=referral`, `utm_medium=share`, `utm_campaign=job_referral` | Each Micro1 job URL |
+| Begun | `append_param` | `ref=4pwfp1djufvv` appended to each Begun opportunity URL; site links use `https://app.begun.com/refer/4pwfp1djufvv` | Each Begun opportunity page (sets the `ethos_ref` cookie and lands directly on the offer) |
+| Terac | `append_param` | `ref=56cf2446` appended to each Terac job URL; site links use `https://terac.com/refer/56cf2446` | Each Terac opportunity page |
+
+- `append_param` keeps the destination path and existing query string, then adds or replaces the configured parameters.
+- `gateway` sends Apply clicks through a tracked landing URL while the original listing URL is preserved in `source_url`. Turing (currently hidden) also supports inner-page params baked into `source_url` as a fallback. For `append_param` platforms, tracking is applied to both `apply_url` and `source_url`.
+- Tracking codes are only ever applied to their own platform domains.
+- `scraper/validate_links.py` runs automatically before commit and before deploy: it checks every job's `apply_url`/`source_url` host and affiliate params, verifies rendered site links, verifies every `/j/<code>/` redirect targets a tracked apply URL, and can run a browser smoke test on a Mercor role (`--live`) confirming the referral param survives and `mercor-attribution-store` is set.
+- Turing is temporarily hidden from the active platform list, jobs feed, filters, and generated pages while its affiliate attribution is being fixed; its config, affiliate settings, and scraper code remain in the repo for re-enabling.
+- Platforms removed from `PLATFORM_ORDER` are automatically hidden from README tables, platform metadata, jobs, and generated pages.
+
+## Scraper sources
+
+| Platform | Source |
+| --- | --- |
+| Mercor | Expert marketplace at `work.mercor.com/explore` — Playwright captures the browser's `GET https://aws.api.mercor.com/work/listings-explore-page` JSON (~350+ active expert roles with pay, `postedAt`, description, location). Falls back to the `www.mercor.com` homepage payload only if explore is unavailable. Ashby corporate roles are intentionally excluded (expert-only). |
+| Micro1 | Public expert jobs API at `prod-api.micro1.ai/api/v1/job/portal` with pagination, plus a sitemap-driven job-page fallback (`jobs.micro1.ai/sitemap.xml`) that can route through the Internet Archive save/latest endpoints and the Google Translate proxy when GitHub runner IPs are blocked, and a Playwright fallback. |
+| Begun | Public featured opportunities API at `pollen.begun.com/agent/opportunities/featured`, sampled across multiple requests to collect rotating listings, Playwright fallback. |
+| Terac | Public tRPC endpoints `opportunityListing.listPublicListings` and `opportunityListing.getAdvertisedRates`, Playwright fallback. |
+
+Turing (`work.turing.com/api/jobs/all`) is still implemented and configured but excluded from `PLATFORM_ORDER` until its affiliate attribution is fixed.
+
+See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
+
+## Feeds and distribution
+
+- **JSON feed:** `src/data/jobs.json` is committed on every sync and available raw at `https://raw.githubusercontent.com/<owner>/<repo>/main/src/data/jobs.json`.
+- **RSS feed:** `src/pages/feed.xml.ts` builds `/feed.xml` with the latest 100 active jobs, and every page links it via `<link rel="alternate" type="application/rss+xml">`.
+- **README job table (first section):** regenerated between `<!-- JOBS:START -->` and `<!-- JOBS:END -->` directly below the README title, with the Top 25 highest-paying `engineering-coding` roles ranked by hourly-equivalent pay and direct tracked `[Apply →]` links.
+- **README distribution block:** regenerated between `<!-- README:TOP:START -->` and `<!-- README:TOP:END -->` right after the job table, with live shields badges (Active Jobs, Updated Every 12h, Free JSON/RSS Feed, README Refresh Every 60m), a Platform Pay Rates & Quick Apply table linking to GitHub Pages company hubs with direct tracked quick-apply links, and a Free Developer JSON & RSS Feeds section.
+- **Affiliate coverage:** every apply link, company website link, company hub visit link, README job link, and stored `source_url` carries the platform's affiliate parameters. No vanilla links to platform sites remain.
+- **Weekly digest:** `.github/workflows/weekly-digest.yml` runs every Monday at 09:00 UTC (and on manual dispatch), builds a top-15 Markdown digest with `scraper/weekly_digest.py`, and publishes or updates a GitHub Release tagged `weekly-digest-YYYY-MM-DD` using `gh release create` so watchers get notified.
+
+## Newest ordering & Bluesky auto-posting
+
+- `posted_at` is taken from the source when available (Micro1 `date_posted` / `create_datetime`, Terac `publishedAt`, Turing `createdDate`) and otherwise set on first discovery. Existing jobs keep their original `posted_at` across syncs.
+- `src/data/jobs.json`, the homepage, category/region/company pages, and keyword pages all sort newest first by `posted_at`.
+- `src/pages/j/[code].astro` generates short redirect URLs (`https://aiworkboard.github.io/j/<code>/`) that land on the affiliate-tracked `apply_url`; these are the links used in Bluesky posts so every click still carries tracking.
+- `scraper/bsky_post.py` publishes up to 3 of the newest unposted jobs as a formatted Bluesky post with clickable link facets, an external card to the live board, and a "All N roles" link. It maintains `src/data/bsky_state.json` to avoid reposting the same jobs.
+- The sync workflow runs the Bluesky poster on every update (skips when there are no new jobs), then follows up to 25 new experts (`BSKY_FOLLOW_COUNT`, default 25) after each data publish. Credentials live only in repository secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
+- The follow routine searches targeted AI-work queries, filters out companies/journalists/anti-AI/generic accounts, requires relevant bio signals + activity, scores candidates, and skips accounts already followed via the API or previous attempts. It saves progress in `src/data/bsky_follow_state.json` and sleeps between follow writes.
+- Manual triggers for all automation:
+  - `.github/workflows/sync-and-deploy.yml` (`workflow_dispatch` with `bsky_follow_count` and `bsky_follow_dry_run` inputs) — full scrape, Bluesky post + follow, commit, deploy.
+  - `.github/workflows/bsky-post.yml` (`workflow_dispatch` with `force` and `dry_run`) — test the Bluesky post any time without redeploying.
+  - `.github/workflows/bsky-follow.yml` (`workflow_dispatch` with `count` and `dry_run`) — preview or run the follow shortlist any time.
+  - `.github/workflows/weekly-digest.yml` (`workflow_dispatch`) — publish/update this week's top-15 release immediately.
+  - The 60-minute cadence is configured in `.github/workflows/sync-and-deploy.yml` (`cron: '52 * * * *'`).
+
+```bash
+# Local Bluesky preview without publishing
+BSKY_DRY_RUN=true python3 scraper/bsky_post.py
+# Publish the newest selection immediately
+BSKY_FORCE=true python3 scraper/bsky_post.py
+```
+
+## SEO, indexing & GitHub discovery
+
+- `/jobs/<id>/` detail pages render the full role summary, tracked Apply button, related jobs, and schema.org `JobPosting` JSON-LD (including pay, platform, category, region, `datePosted`, and `validThrough`).
+- `sitemap.xml` lists the homepage, every role/location/company hub, active keyword pages, and every job detail page; `robots.txt` points search engines to it and disallows the `/j/` redirect pages.
+- After each Pages deployment the workflow runs `scraper/indexnow_ping.py` with the site's IndexNow key (hosted at `/a7f3c9e1b5d2486fa0c4e8b2d6f1a9c3.txt`) so Bing, Yandex, Seznam, and Naver are notified automatically.
+- The `WebSite` + `SearchAction` JSON-LD is included sitewide, and the homepage search accepts `?q=`.
+- Repo metadata is set up for GitHub discovery: MIT `LICENSE`, description, homepage URL, and topics (`job-board`, `ai-training`, `data-annotation`, `remote-jobs`, `ai-jobs`, `astro`, `github-actions`, `github-pages`).
+
+## Search features
+
+- **Shareable live search URLs:** `src/pages/index.astro` keeps the search box and platform/role/region filters in sync with `?q=...&platform=...&role=...&region=...` using `window.history.replaceState`. Opening a URL with those parameters restores the filters and renders matching jobs directly under the search box.
+- **Programmatic keyword pages:** `src/pages/search/[slug].astro` reads a curated list of 30 high-intent keywords from `src/utils/taxonomy.ts` (`SEARCH_KEYWORDS`) and generates a static page only when at least 3 active jobs match. Each page has its own SEO title, meta description, `Remote [Keyword] AI Training Jobs` heading, matching job cards, and related keyword links.
+- **Footer links:** active keyword pages are linked from the Popular searches section in the footer of every page.
+
+## Auto-tagging
+
+Each listing is assigned one role category slug:
+
+`engineering-coding`, `language-translation`, `healthcare-medical`, `finance-accounting`, `legal`, `design-creative-media`, and `general-annotation` (fallback).
+
+Each listing is also assigned one region slug:
+
+`open-worldwide`, `north-america`, `europe`, `asia`, and `latin-america`.
+
+Rules are keyword-based and live in `scraper/scraper.py`. Jobs are deduplicated by `(platform, title, url)`. Category detection prefers title keywords before falling back to the full description.
+
+A transversal **One-Time** category (`/roles/one-time/`) cross-lists every role whose pay explicitly has a `one-time` frequency, without changing its primary role category. It appears in the role dropdown, quick-browse counts, job cards, and job detail pages.
+
+## Freshness rules
+
+- Micro1 rejects GitHub-hosted runner IPs on its API and sitemap. When direct access is blocked, the scraper fetches the live sitemap through the Internet Archive save/latest endpoint and reads each job page through the Google Translate proxy as a fallback.
+- Every job that is successfully fetched gets `updated_at` set to the current UTC run time.
+- If a platform fails or returns nothing, its previously stored jobs are carried forward only if they pass the current URL rules and are not older than 72 hours (`JOB_MAX_AGE_HOURS`).
+- If all platforms fail, `src/data/jobs.json` is left untouched and the README blocks are still refreshed from the existing data.
+- Jobs tied to hidden platforms or removed URL patterns are dropped automatically.
+
+## Job data schema
+
+`src/data/jobs.json` is a JSON array of objects:
+
+```json
+{
+  "id": "mercor-7f3a1c9e2b10",
+  "title": "Software Engineer – AI Coding Trainer",
+  "platform": "Mercor",
+  "platform_slug": "mercor",
+  "category": "Engineering & Coding",
+  "category_slug": "engineering-coding",
+  "region": "Open Worldwide",
+  "region_slug": "open-worldwide",
+  "pay": "$35–$70/hr",
+  "description": "Software Engineer – AI Coding Trainer. Pay: $35–$70/hr. Pay period: hourly.",
+  "apply_url": "https://work.mercor.com/jobs/list_example?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
+  "source_url": "https://work.mercor.com/jobs/list_example?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
+  "posted_at": "2026-12-22T06:00:00Z",
+  "updated_at": "2026-12-22T06:00:00Z"
+}
+```
+
+## README generation details
+
+The app URL is resolved in this order:
+
+1. `WEB_APP_URL` environment variable (highest priority, useful for custom domains).
+2. `SITE_URL` and `BASE_PATH` environment variables.
+3. `GITHUB_REPOSITORY`, producing `https://<owner>.github.io/` for `<owner>.github.io` repos or `https://<owner>.github.io/<repo>/` for project pages.
+4. `README_FALLBACK_URL` in `scraper/config.py` when running locally without environment variables.
+
+The raw JSON feed URL is derived from `GITHUB_REPOSITORY` and falls back to `RAW_JOBS_URL_FALLBACK` in `scraper/config.py`. Pay ranking converts each pay string to an approximate hourly-equivalent value so hourly, per-task, monthly, and yearly rates can be compared consistently.
+
+## Local development
+
+### Run the scraper
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r scraper/requirements.txt
+python -m playwright install chromium --with-deps
+python scraper/scraper.py
+```
+
+To reuse a locally installed Chrome instead of Playwright's bundled browser:
+
+```bash
+PLAYWRIGHT_CHANNEL=chrome python scraper/scraper.py
+# or
+PLAYWRIGHT_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python scraper/scraper.py
+```
+
+Preview the weekly digest locally:
+
+```bash
+python3 scraper/weekly_digest.py
+```
+
+### Run the site locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build the static site with:
+
+```bash
+npm run build
+```
+
+To preview a GitHub Pages project path locally:
+
+```bash
+SITE_URL=https://yourname.github.io BASE_PATH=/your-repo npm run build
+```
+
+## GitHub Pages deployment
+
+1. Push this project to a GitHub repository whose default branch is `main`.
+2. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
+3. Run the **Sync jobs and deploy to GitHub Pages** workflow once manually, or wait for the next hourly sync.
+4. The workflow scrapes listings, commits `src/data/jobs.json` and `README.md` when they change, builds with Node 20, and deploys `dist/` using `actions/deploy-pages@v4`.
+
+If you use a custom domain, set a repository variable or workflow environment override named `WEB_APP_URL` so the README links use the custom domain.
+
+## Notes
+
+- Apply buttons open in a new tab with `rel="nofollow sponsored noopener"`.
+- The header and footer display an affiliate disclosure so visitors know apply links use referral links.
+- Each platform's endpoints, timeouts, sample counts, and tracking params are configurable in `scraper/config.py`.
+- No paid services, databases, or API keys are required.

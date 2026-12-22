@@ -1,0 +1,71 @@
+name: Follow relevant experts on Bluesky
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of new experts to follow'
+        type: string
+        default: '25'
+      dry_run:
+        description: 'Preview the shortlist without following'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bsky-follow
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Follow relevant experts
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BSKY_FOLLOW_COUNT: ${{ inputs.count }}
+          BSKY_FOLLOW_DRY_RUN: ${{ inputs.dry_run }}
+        run: python scraper/bsky_follow.py
+
+      - name: Commit Bluesky follow state
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if [ ! -f src/data/bsky_follow_state.json ]; then
+            echo "No follow state to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/bsky_follow_state.json
+          if git diff --cached --quiet; then
+            echo "Bluesky follow state unchanged."
+            exit 0
+          fi
+          git commit -m "chore: update Bluesky follow state [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed Bluesky follow state"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Failed to push Bluesky follow state" >&2
+          exit 1

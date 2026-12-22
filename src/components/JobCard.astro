@@ -1,0 +1,104 @@
+---
+import {
+  formatDate,
+  getCategory,
+  getPlatform,
+  getRegion,
+  isOneTimeJob,
+  jobSearchText,
+  withBase,
+  type Job,
+} from '../utils/taxonomy';
+
+interface Props {
+  job: Job;
+}
+
+const { job } = Astro.props;
+const platform = getPlatform(job.platform_slug);
+const category = getCategory(job.category_slug);
+const oneTimeCategory = getCategory('one-time');
+const oneTime = isOneTimeJob(job);
+const region = getRegion(job.region_slug);
+const searchText = jobSearchText(job);
+---
+
+<article
+  data-job-card
+  data-platform={job.platform_slug}
+  data-category={job.category_slug}
+  data-pay-type={oneTime ? 'one-time' : ''}
+  data-region={job.region_slug}
+  data-search={searchText}
+  class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-900/[0.06]"
+>
+  <div class="flex items-start justify-between gap-3">
+    <a
+      href={withBase(`/company/${platform.slug}/`)}
+      class="inline-flex min-w-0 items-center gap-2.5 rounded-lg pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      aria-label={`${platform.name} jobs`}
+    >
+      <span class={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-bold ${platform.monogramClass}`}>
+        {platform.monogram}
+      </span>
+      <span class="truncate text-sm font-semibold text-slate-700 transition group-hover:text-slate-900">
+        {platform.name}
+      </span>
+    </a>
+    <span class="inline-flex shrink-0 items-center rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+      {job.pay}
+    </span>
+  </div>
+
+  <h3 class="mt-4 text-[15px] font-semibold leading-snug text-slate-900">
+    <a
+      href={withBase(`/jobs/${job.id}/`)}
+      class="transition hover:text-indigo-700 focus:outline-none focus-visible:underline"
+    >
+      {job.title}
+    </a>
+  </h3>
+
+  {job.description && (
+    <p class="mt-2 line-clamp-2 text-[13px] leading-relaxed text-slate-600">
+      {job.description}
+    </p>
+  )}
+
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <a
+      href={withBase(`/roles/${category.slug}/`)}
+      class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset transition hover:brightness-95 ${category.pillClass}`}
+    >
+      {category.name}
+    </a>
+    {oneTime && (
+      <a
+        href={withBase('/roles/one-time/')}
+        class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset transition hover:brightness-95 ${oneTimeCategory.pillClass}`}
+      >
+        One-Time
+      </a>
+    )}
+    <a
+      href={withBase(`/location/${region.slug}/`)}
+      class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset transition hover:brightness-95 ${region.pillClass}`}
+    >
+      {region.name}
+    </a>
+  </div>
+
+  <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+    <span class="text-xs text-slate-500">Posted {formatDate(job.posted_at || job.updated_at)}</span>
+    <a
+      href={job.apply_url}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white transition group-hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+      aria-label={`Apply for ${job.title} at ${platform.name}`}
+    >
+      Apply
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

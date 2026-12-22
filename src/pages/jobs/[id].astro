@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import jobsData from '../../data/jobs.json';
+import {
+  formatDate,
+  getCategory,
+  getPlatform,
+  getRegion,
+  isOneTimeJob,
+  sortJobs,
+  withBase,
+  type Job,
+} from '../../utils/taxonomy';
+
+const jobs = jobsData as Job[];
+
+export function getStaticPaths() {
+  return (jobsData as Job[]).map((job) => ({
+    params: { id: job.id },
+    props: { job },
+  }));
+}
+
+interface Props {
+  job: Job;
+}
+
+const { job } = Astro.props as Props;
+const platform = getPlatform(job.platform_slug);
+const category = getCategory(job.category_slug);
+const oneTimeCategory = getCategory('one-time');
+const oneTime = isOneTimeJob(job);
+const region = getRegion(job.region_slug);
+const related = sortJobs(
+  jobs.filter(
+    (item) =>
+      item.id !== job.id
+      && (item.category_slug === job.category_slug || item.platform_slug === job.platform_slug),
+  ),
+).slice(0, 6);
+
+const site = Astro.site ?? new URL('https://example.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+const postedIso = job.posted_at || job.updated_at;
+const escapeHtml = (value: string): string =>
+  String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+const metaDescription = `${job.title} at ${platform.name} — ${job.pay}. ${job.description || ''}`
+  .replace(/\s+/g, ' ')
+  .trim()
+  .slice(0, 158);
+const pageTitle = `${job.title} at ${platform.name} – ${job.pay}`;
+const updatedMs = new Date(job.updated_at || postedIso).getTime();
+const validThrough = Number.isNaN(updatedMs)
+  ? undefined
+  : new Date(updatedMs + 72 * 60 * 60 * 1000).toISOString();
+
+const jobPosting: Record<string, unknown> = {
+  '@context': 'https://schema.org/',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `<p>${escapeHtml(job.description || job.title)}</p><p>Pay: ${escapeHtml(job.pay)}</p><p>Platform: ${escapeHtml(job.platform)}</p>`,
+  datePosted: postedIso,
+  ...(validThrough ? { validThrough } : {}),
+  employmentType: 'CONTRACTOR',
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: job.platform,
+    sameAs: platform.website,
+  },
+  jobLocationType: 'TELECOMMUTE',
+  url: canonical,
+  directApply: false,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: job.platform,
+    value: job.id,
+  },
+  industry: category.name,
+  occupationalCategory: category.name,
+};
+const jsonLdHtml = JSON.stringify(jobPosting).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title={pageTitle} description={metaDescription}>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase(`/roles/${category.slug}/`)} class="transition hover:text-indigo-700">{category.name}</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">{job.title}</span>
+      </nav>
+
+      <div class="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="min-w-0">
+          <a
+            href={withBase(`/company/${platform.slug}/`)}
+            class="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-700 transition hover:text-indigo-700"
+          >
+            <span class={`grid h-8 w-8 place-items-center rounded-lg text-xs font-bold ${platform.monogramClass}`}>
+              {platform.monogram}
+            </span>
+            {platform.name}
+          </a>
+          <h1 class="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {job.title}
+          </h1>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a
+              href={withBase(`/roles/${category.slug}/`)}
+              class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${category.pillClass}`}
+            >
+              {category.name}
+            </a>
+            <a
+              href={withBase(`/location/${region.slug}/`)}
+              class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${region.pillClass}`}
+            >
+              {region.name}
+            </a>
+            {oneTime && (
+              <a
+                href={withBase('/roles/one-time/')}
+                class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${oneTimeCategory.pillClass}`}
+              >
+                One-Time
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="w-full shrink-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 lg:w-64">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pay</p>
+          <p class="mt-1 font-heading text-2xl font-bold text-emerald-700">{job.pay}</p>
+          <p class="mt-2 text-xs text-slate-500">Posted {formatDate(postedIso)}</p>
+          <a
+            href={job.apply_url}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+          >
+            Apply on {platform.name}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="font-heading text-lg font-bold text-slate-900">Role overview</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+          {job.description || `${job.title} on ${platform.name}. Pay: ${job.pay}.`}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={job.apply_url}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+          >
+            Apply on {platform.name}
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={withBase('/#jobs')}
+            class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+          >
+            Browse all jobs
+          </a>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-slate-500">
+          Apply links may be affiliate links at no extra cost to you. Always verify role details on {platform.name}.
+        </p>
+      </div>
+
+      <aside class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="font-heading text-lg font-bold text-slate-900">Job details</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Platform</dt>
+            <dd>
+              <a href={withBase(`/company/${platform.slug}/`)} class="font-semibold text-indigo-600 hover:text-indigo-800">
+                {platform.name}
+              </a>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Category</dt>
+            <dd>
+              <a href={withBase(`/roles/${category.slug}/`)} class="font-semibold text-indigo-600 hover:text-indigo-800">
+                {category.name}
+              </a>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Region</dt>
+            <dd>
+              <a href={withBase(`/location/${region.slug}/`)} class="font-semibold text-indigo-600 hover:text-indigo-800">
+                {region.name}
+              </a>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Pay</dt>
+            <dd class="text-right font-semibold text-slate-800">{job.pay}</dd>
+          </div>
+          {oneTime && (
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-slate-500">Pay type</dt>
+              <dd>
+                <a href={withBase('/roles/one-time/')} class="font-semibold text-orange-700 hover:text-orange-900">
+                  One-Time
+                </a>
+              </dd>
+            </div>
+          )}
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Posted</dt>
+            <dd class="font-semibold text-slate-800">{formatDate(postedIso)}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Last verified</dt>
+            <dd class="font-semibold text-slate-800">{formatDate(job.updated_at)}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="font-heading text-2xl font-bold tracking-tight text-slate-900">Similar AI training jobs</h2>
+        <a href={withBase('/#jobs')} class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+          See all jobs →
+        </a>
+      </div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {related.map((item) => (
+          <JobCard job={item} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <Fragment set:html={`<script type="application/ld+json">${jsonLdHtml}</script>`} />
+</BaseLayout>

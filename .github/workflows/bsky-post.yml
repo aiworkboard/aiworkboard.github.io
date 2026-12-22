@@ -1,0 +1,77 @@
+name: Post newest jobs to Bluesky
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Post the newest selection even if already posted'
+        type: boolean
+        default: true
+      dry_run:
+        description: 'Print the post without publishing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bsky-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Post to Bluesky
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BSKY_FORCE: ${{ inputs.force }}
+          BSKY_DRY_RUN: ${{ inputs.dry_run }}
+        run: python scraper/bsky_post.py
+
+      - name: Commit Bluesky state
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if [ ! -f src/data/bsky_state.json ]; then
+            echo "No Bluesky state to commit."
+            exit 0
+          fi
+          if git diff --quiet -- src/data/bsky_state.json && git diff --cached --quiet -- src/data/bsky_state.json; then
+            if git ls-files --error-unmatch src/data/bsky_state.json >/dev/null 2>&1; then
+              echo "Bluesky state unchanged."
+              exit 0
+            fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/bsky_state.json
+          if git diff --cached --quiet; then
+            echo "No Bluesky state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update Bluesky posted state [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed Bluesky state"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Failed to push Bluesky state" >&2
+          exit 1

@@ -1,0 +1,43 @@
+---
+import jobsData from '../../data/jobs.json';
+import type { Job } from '../../utils/taxonomy';
+
+export function getStaticPaths() {
+  const jobs = jobsData as Job[];
+  const used = new Set<string>();
+  return jobs.map((job) => {
+    const hash = job.id.split('-').pop() || job.id.replace(/[^a-zA-Z0-9]/g, '');
+    let code = hash.slice(0, 8);
+    if (used.has(code)) code = hash;
+    used.add(code);
+    return { params: { code }, props: { job } };
+  });
+}
+
+interface Props {
+  job: Job;
+}
+
+const { job } = Astro.props as Props;
+const target = job.apply_url;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>Redirecting to application…</title>
+  </head>
+  <body>
+    <p>
+      Redirecting to
+      <a href={target} rel="nofollow sponsored noopener">the application page</a>…
+    </p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

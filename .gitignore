@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store

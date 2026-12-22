@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import jobsData from '../../data/jobs.json';
+import { CATEGORIES, type CategoryMeta, type Job, jobsForCategory, sortJobs, withBase } from '../../utils/taxonomy';
+
+const jobs = jobsData as Job[];
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props as Props;
+const categoryJobs = sortJobs(jobsForCategory(jobs, category.slug));
+const platformsHiring = new Set(categoryJobs.map((job) => job.platform_slug)).size;
+const relatedCategories = CATEGORIES.filter((item) => item.slug !== category.slug);
+---
+
+<BaseLayout title={category.metaTitle} description={category.metaDescription}>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/#browse')} class="transition hover:text-indigo-700">Roles</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">{category.name}</span>
+      </nav>
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div>
+          <span class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${category.pillClass}`}>
+            Role category
+          </span>
+          <h1 class="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            {category.name} jobs
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">{category.description}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-800">
+              {categoryJobs.length} open {categoryJobs.length === 1 ? 'role' : 'roles'}
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-800">
+              {platformsHiring} {platformsHiring === 1 ? 'platform' : 'platforms'} hiring
+            </span>
+          </div>
+        </div>
+
+        <div class={`rounded-3xl border p-6 ${category.softClass}`}>
+          <h2 class="font-heading text-base font-bold text-slate-900">About {category.name.toLowerCase()} roles</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">{category.longDescription}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Open positions</p>
+        <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900">
+          Latest {category.name.toLowerCase()} roles
+        </h2>
+      </div>
+      <a href={withBase('/#jobs')} class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-800">
+        See all jobs →
+      </a>
+    </div>
+
+    {categoryJobs.length > 0 ? (
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {categoryJobs.map((job) => (
+          <JobCard job={job} />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+        <h3 class="font-heading text-lg font-bold text-slate-900">No open {category.name.toLowerCase()} roles right now</h3>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+          New listings are synced twice a day. In the meantime, browse every open role across all categories.
+        </p>
+        <a
+          href={withBase('/#jobs')}
+          class="mt-5 inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+        >
+          Browse all jobs
+        </a>
+      </div>
+    )}
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+      <h2 class="font-heading text-lg font-bold text-slate-900">Explore other role categories</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        {relatedCategories.map((item) => (
+          <a
+            href={withBase(`/roles/${item.slug}/`)}
+            class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/taxonomy';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you were looking for could not be found. Browse remote AI training and data annotation jobs instead."
+>
+  <section class="mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center sm:px-6">
+    <p class="font-heading text-6xl font-extrabold text-indigo-600">404</p>
+    <h1 class="mt-4 font-heading text-3xl font-bold tracking-tight text-slate-900">This role has moved on</h1>
+    <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-600">
+      The page you were looking for doesn't exist or the listing has been filled. Head back to the board to browse
+      the latest remote AI training jobs.
+    </p>
+    <a
+      href={withBase('/')}
+      class="mt-7 inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-600"
+    >
+      Back to all jobs
+    </a>
+  </section>
+</BaseLayout>

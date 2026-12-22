@@ -1,0 +1,179 @@
+name: Sync jobs and deploy to GitHub Pages
+
+on:
+  schedule:
+    # Hourly, at :52 UTC (60-minute refresh, starting from now for testing)
+    - cron: '52 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bsky_follow_count:
+        description: 'Number of new experts to follow this run'
+        type: string
+        default: '25'
+      bsky_follow_dry_run:
+        description: 'Preview the follow shortlist without following'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scraper/requirements.txt
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install chromium --with-deps
+
+      - name: Scrape and normalize jobs
+        run: python scraper/scraper.py
+
+      - name: Validate affiliate links in jobs.json
+        run: python scraper/validate_links.py
+
+      - name: Live affiliate smoke check (Mercor)
+        continue-on-error: true
+        run: python scraper/validate_links.py --live
+
+      - name: Commit updated jobs.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/jobs.json README.md
+          if git diff --cached --quiet; then
+            echo "No job listing changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync job listings [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed updated job files"
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Failed to push updated job files after retries" >&2
+          exit 1
+
+      - name: Post newest jobs to Bluesky
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: python scraper/bsky_post.py
+
+      - name: Follow relevant experts on Bluesky
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BSKY_FOLLOW_COUNT: ${{ inputs.bsky_follow_count || '25' }}
+          BSKY_FOLLOW_DRY_RUN: ${{ inputs.bsky_follow_dry_run || 'false' }}
+        run: python scraper/bsky_follow.py
+
+      - name: Commit Bluesky state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          STATE_FILES=""
+          for file in src/data/bsky_state.json src/data/bsky_follow_state.json; do
+            if [ -f "$file" ]; then
+              git add "$file"
+              STATE_FILES="$STATE_FILES $file"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "No Bluesky state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update Bluesky state [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed Bluesky state:$STATE_FILES"
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Failed to push Bluesky state after retries" >&2
+          exit 1
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Validate rendered affiliate links
+        run: python3 scraper/validate_links.py --dist dist
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Ping IndexNow with updated URLs
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: python3 scraper/indexnow_ping.py

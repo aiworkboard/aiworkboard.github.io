@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import jobsData from '../../data/jobs.json';
+import { REGIONS, type Job, type RegionMeta, sortJobs, withBase } from '../../utils/taxonomy';
+
+const jobs = jobsData as Job[];
+
+export function getStaticPaths() {
+  return REGIONS.map((region) => ({
+    params: { region: region.slug },
+    props: { region },
+  }));
+}
+
+interface Props {
+  region: RegionMeta;
+}
+
+const { region } = Astro.props as Props;
+const regionJobs = sortJobs(jobs.filter((job) => job.region_slug === region.slug));
+const platformsHiring = new Set(regionJobs.map((job) => job.platform_slug)).size;
+const otherRegions = REGIONS.filter((item) => item.slug !== region.slug);
+const isWorldwide = region.slug === 'open-worldwide';
+const pageHeading = isWorldwide ? 'Worldwide remote AI training jobs' : `Remote AI training jobs in ${region.name}`;
+const sidebarHeading = isWorldwide ? 'Working from anywhere' : `Working from ${region.name}`;
+const listingHeading = isWorldwide ? 'Roles open to applicants worldwide' : `${region.name} roles hiring now`;
+---
+
+<BaseLayout title={region.metaTitle} description={region.metaDescription}>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/#browse')} class="transition hover:text-indigo-700">Locations</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">{region.name}</span>
+      </nav>
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div>
+          <span class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${region.pillClass}`}>
+            Location
+          </span>
+          <h1 class="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            {pageHeading}
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">{region.description}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-800">
+              {regionJobs.length} open {regionJobs.length === 1 ? 'role' : 'roles'}
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-800">
+              {platformsHiring} {platformsHiring === 1 ? 'platform' : 'platforms'} hiring
+            </span>
+          </div>
+        </div>
+
+        <div class={`rounded-3xl border p-6 ${region.softClass}`}>
+          <h2 class="font-heading text-base font-bold text-slate-900">{sidebarHeading}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">{region.longDescription}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Open positions</p>
+        <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900">
+          {listingHeading}
+        </h2>
+      </div>
+      <a href={withBase('/#jobs')} class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-800">
+        See all jobs →
+      </a>
+    </div>
+
+    {regionJobs.length > 0 ? (
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {regionJobs.map((job) => (
+          <JobCard job={job} />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+        <h3 class="font-heading text-lg font-bold text-slate-900">No open {region.name} roles right now</h3>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+          Listings refresh twice a day. Many worldwide roles are also open to applicants in this region.
+        </p>
+        <a
+          href={withBase('/#jobs')}
+          class="mt-5 inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+        >
+          Browse all jobs
+        </a>
+      </div>
+    )}
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+      <h2 class="font-heading text-lg font-bold text-slate-900">Browse other locations</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        {otherRegions.map((item) => (
+          <a
+            href={withBase(`/location/${item.slug}/`)}
+            class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+      <p class="mt-5 text-sm text-slate-600">
+        Not sure where a role is open? Worldwide positions accept applicants from any country —
+        <a href={withBase('/location/open-worldwide/')} class="font-semibold text-indigo-600 hover:text-indigo-800">
+          browse worldwide jobs
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>

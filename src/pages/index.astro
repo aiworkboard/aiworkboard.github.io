@@ -1,0 +1,531 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JobCard from '../components/JobCard.astro';
+import jobsData from '../data/jobs.json';
+import {
+  CATEGORIES,
+  PLATFORMS,
+  REGIONS,
+  type Job,
+  countBySlug,
+  countJobsByCategory,
+  formatDateTime,
+  latestUpdatedAt,
+  sortJobs,
+  withBase,
+} from '../utils/taxonomy';
+
+const jobs = sortJobs(jobsData as Job[]);
+const platformCounts = countBySlug(jobs, 'platform_slug');
+const categoryCounts = countJobsByCategory(jobs);
+const regionCounts = countBySlug(jobs, 'region_slug');
+const lastUpdated = latestUpdatedAt(jobs);
+const totalJobs = jobs.length;
+---
+
+<BaseLayout
+  title="AIworkboard – Remote AI Training & Data Annotation Jobs"
+  description="Find remote AI training, data annotation, and model evaluation jobs from Mercor, Micro1, Begun, and Terac. Search and filter open roles, updated twice daily."
+>
+  <section class="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-indigo-50/80 via-white to-slate-50">
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center" aria-hidden="true">
+      <div class="h-72 w-[46rem] -translate-y-1/2 rounded-full bg-indigo-200/40 blur-3xl"></div>
+    </div>
+    <div class="relative mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          Last update {lastUpdated ? formatDateTime(lastUpdated) : 'pending'} - 100% Free
+        </p>
+        <h1 class="mt-5 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          Find remote <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">AI training</span> &amp; data annotation jobs
+        </h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          Curated roles from Mercor, Micro1, Begun, Terac, and more — refreshed automatically every day.
+          Search open positions, filter by role or region, and apply in minutes.
+        </p>
+      </div>
+
+      <div id="search-panel" class="mx-auto mt-6 max-w-5xl rounded-3xl border border-slate-200 bg-white p-4 shadow-xl shadow-indigo-900/[0.06] sm:p-6">
+        <div class="grid gap-4">
+          <div>
+            <label for="job-search" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Search jobs
+            </label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                id="job-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Try “generalist”, “python”, “nurse”, or “mercor”"
+                class="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
+            <div>
+              <label for="filter-platform" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Platform
+              </label>
+              <select
+                id="filter-platform"
+                class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+              >
+                <option value="">All platforms</option>
+                {PLATFORMS.map((platform) => (
+                  <option value={platform.slug}>{platform.name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="filter-category" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Role category
+              </label>
+              <select
+                id="filter-category"
+                class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+              >
+                <option value="">All roles</option>
+                {CATEGORIES.map((category) => (
+                  <option value={category.slug}>{category.name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="filter-region" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Region
+              </label>
+              <select
+                id="filter-region"
+                class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+              >
+                <option value="">All regions</option>
+                {REGIONS.map((region) => (
+                  <option value={region.slug}>{region.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button
+                id="filter-clear"
+                type="button"
+                class="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 lg:w-auto"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jobs" class="mx-auto max-w-7xl scroll-mt-24 px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Search results</p>
+        <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Latest AI training jobs
+        </h2>
+      </div>
+      <p id="results-summary" class="text-sm font-medium text-slate-500" aria-live="polite">
+        Showing all {totalJobs} open {totalJobs === 1 ? 'role' : 'roles'}
+      </p>
+    </div>
+
+    <div id="jobs-grid" class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {jobs.map((job) => (
+        <JobCard job={job} />
+      ))}
+    </div>
+
+    <div id="empty-state" class="hidden rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+      <div class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+        </svg>
+      </div>
+      <h3 class="mt-4 font-heading text-lg font-bold text-slate-900">No jobs match your filters</h3>
+      <p class="mx-auto mt-2 max-w-md text-sm text-slate-600">
+        Try a broader keyword, pick a different role or region, or clear all filters to see every open position.
+      </p>
+      <button
+        id="empty-clear"
+        type="button"
+        class="mt-5 inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+      >
+        Clear all filters
+      </button>
+    </div>
+
+    <nav id="pagination" class="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label="Job listings pagination"></nav>
+
+    <p class="mt-6 text-center text-xs leading-relaxed text-slate-500">
+      Listings are aggregated from public job pages and refreshed automatically. Apply buttons may use referral links at no extra cost to you.
+    </p>
+
+    <dl class="mt-10 grid gap-3 sm:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center">
+        <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active jobs</dt>
+        <dd class="mt-0.5 font-heading text-2xl font-bold text-slate-900">{totalJobs}</dd>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center">
+        <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Platforms tracked</dt>
+        <dd class="mt-0.5 font-heading text-2xl font-bold text-slate-900">{PLATFORMS.length}</dd>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center">
+        <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Last updated</dt>
+        <dd class="mt-0.5 text-sm font-semibold leading-8 text-slate-900 sm:text-[15px]">
+          {lastUpdated ? formatDateTime(lastUpdated) : 'Awaiting first sync'}
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="browse" class="mx-auto max-w-7xl scroll-mt-24 border-t border-slate-200/70 px-4 py-16 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Explore the board</p>
+      <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        Browse by platform, role, or location
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+        Jump straight to the companies hiring, the type of work you want, or the region you live in.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M2 21h20" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-heading text-base font-bold text-slate-900">Companies</h3>
+            <p class="text-xs text-slate-500">Platforms hiring right now</p>
+          </div>
+        </div>
+        <div class="mt-4 space-y-1">
+          {PLATFORMS.map((platform) => (
+            <a
+              href={withBase(`/company/${platform.slug}/`)}
+              class="group/link flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-slate-50"
+            >
+              <span class="flex items-center gap-2.5 text-sm font-medium text-slate-700 group-hover/link:text-indigo-700">
+                <span class={`grid h-6 w-6 place-items-center rounded-md text-[10px] font-bold ${platform.monogramClass}`}>
+                  {platform.monogram}
+                </span>
+                {platform.name}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                {platformCounts[platform.slug] ?? 0}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-violet-50 text-violet-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 12a20 20 0 0118 0M4 7h16a1 1 0 011 1v11a2 2 0 01-2 2H5a2 2 0 01-2-2V8a1 1 0 011-1zM12 11v4" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-heading text-base font-bold text-slate-900">Roles</h3>
+            <p class="text-xs text-slate-500">Pick your area of expertise</p>
+          </div>
+        </div>
+        <div class="mt-4 space-y-1">
+          {CATEGORIES.map((category) => (
+            <a
+              href={withBase(`/roles/${category.slug}/`)}
+              class="group/link flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-slate-50"
+            >
+              <span class="text-sm font-medium text-slate-700 group-hover/link:text-indigo-700">{category.name}</span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                {categoryCounts[category.slug] ?? 0}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-heading text-base font-bold text-slate-900">Locations</h3>
+            <p class="text-xs text-slate-500">Where you can work from</p>
+          </div>
+        </div>
+        <div class="mt-4 space-y-1">
+          {REGIONS.map((region) => (
+            <a
+              href={withBase(`/location/${region.slug}/`)}
+              class="group/link flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition hover:bg-slate-50"
+            >
+              <span class="text-sm font-medium text-slate-700 group-hover/link:text-indigo-700">{region.name}</span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                {regionCounts[region.slug] ?? 0}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PAGE_SIZE = 12;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-job-card]'));
+    const grid = document.getElementById('jobs-grid');
+    const searchPanel = document.getElementById('search-panel');
+    const searchInput = document.getElementById('job-search') as HTMLInputElement | null;
+    const platformSelect = document.getElementById('filter-platform') as HTMLSelectElement | null;
+    const categorySelect = document.getElementById('filter-category') as HTMLSelectElement | null;
+    const regionSelect = document.getElementById('filter-region') as HTMLSelectElement | null;
+    const clearButton = document.getElementById('filter-clear');
+    const emptyClearButton = document.getElementById('empty-clear');
+    const pagination = document.getElementById('pagination');
+    const resultsSummary = document.getElementById('results-summary');
+    const emptyState = document.getElementById('empty-state');
+    const jobsSection = document.getElementById('jobs');
+
+    let currentPage = 1;
+
+    const valueOf = (element: HTMLInputElement | HTMLSelectElement | null): string =>
+      element ? element.value.trim() : '';
+
+    function filteredCards(): HTMLElement[] {
+      const query = valueOf(searchInput).toLowerCase();
+      const terms = query.split(/\s+/).filter(Boolean);
+      const platform = valueOf(platformSelect);
+      const category = valueOf(categorySelect);
+      const region = valueOf(regionSelect);
+
+      return cards.filter((card) => {
+        if (platform && card.dataset.platform !== platform) return false;
+        if (category === 'one-time') {
+          if (card.dataset.payType !== 'one-time') return false;
+        } else if (category && card.dataset.category !== category) {
+          return false;
+        }
+        if (region && card.dataset.region !== region) return false;
+        if (terms.length) {
+          const haystack = (card.dataset.search || '').toLowerCase();
+          if (!terms.every((term) => haystack.includes(term))) return false;
+        }
+        return true;
+      });
+    }
+
+    function scrollToJobs(): void {
+      if (!jobsSection) return;
+      const top = jobsSection.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    function ensureResultsVisible(): void {
+      if (!jobsSection) return;
+      const rect = jobsSection.getBoundingClientRect();
+      if (rect.top > window.innerHeight - 180) scrollToJobs();
+    }
+
+    function anchorSearchPanel(): void {
+      if (!searchPanel) return;
+      const rect = searchPanel.getBoundingClientRect();
+      if (rect.top > 110 || rect.top < 64) {
+        const target = rect.top + window.scrollY - 80;
+        window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+      }
+    }
+
+    function renderPagination(totalPages: number): void {
+      if (!pagination) return;
+      pagination.innerHTML = '';
+      if (totalPages <= 1) return;
+
+      const createButton = (
+        label: string,
+        targetPage: number,
+        options: { active?: boolean; disabled?: boolean; ariaLabel?: string } = {},
+      ): HTMLButtonElement => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        const base =
+          'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-semibold transition';
+        if (options.active) {
+          button.className = `${base} border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/20`;
+          button.setAttribute('aria-current', 'page');
+        } else if (options.disabled) {
+          button.className = `${base} cursor-not-allowed border-slate-200 bg-white text-slate-300`;
+          button.disabled = true;
+        } else {
+          button.className = `${base} border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700`;
+        }
+        if (options.ariaLabel) button.setAttribute('aria-label', options.ariaLabel);
+        if (!options.disabled && !options.active) {
+          button.addEventListener('click', () => {
+            currentPage = targetPage;
+            render();
+            scrollToJobs();
+          });
+        }
+        return button;
+      };
+
+      pagination.appendChild(
+        createButton('Prev', currentPage - 1, {
+          disabled: currentPage === 1,
+          ariaLabel: 'Previous page',
+        }),
+      );
+
+      const pages: (number | 'ellipsis')[] = [];
+      if (totalPages <= 7) {
+        for (let page = 1; page <= totalPages; page += 1) pages.push(page);
+      } else {
+        const windowStart = Math.max(2, currentPage - 1);
+        const windowEnd = Math.min(totalPages - 1, currentPage + 1);
+        pages.push(1);
+        if (windowStart > 2) pages.push('ellipsis');
+        for (let page = windowStart; page <= windowEnd; page += 1) pages.push(page);
+        if (windowEnd < totalPages - 1) pages.push('ellipsis');
+        pages.push(totalPages);
+      }
+
+      for (const page of pages) {
+        if (page === 'ellipsis') {
+          const span = document.createElement('span');
+          span.textContent = '…';
+          span.className = 'inline-flex h-9 min-w-9 items-center justify-center px-1 text-sm font-semibold text-slate-400';
+          pagination.appendChild(span);
+          continue;
+        }
+        pagination.appendChild(
+          createButton(String(page), page, {
+            active: page === currentPage,
+            ariaLabel: `Page ${page}`,
+          }),
+        );
+      }
+
+      pagination.appendChild(
+        createButton('Next', currentPage + 1, {
+          disabled: currentPage === totalPages,
+          ariaLabel: 'Next page',
+        }),
+      );
+    }
+
+    function render(): void {
+      const filtered = filteredCards();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * PAGE_SIZE;
+      const visible = new Set(filtered.slice(startIndex, startIndex + PAGE_SIZE));
+      for (const card of cards) {
+        card.style.display = visible.has(card) ? '' : 'none';
+      }
+
+      if (grid) grid.style.display = total === 0 ? 'none' : '';
+      if (emptyState) emptyState.classList.toggle('hidden', total !== 0);
+
+      if (resultsSummary) {
+        if (total === 0) {
+          resultsSummary.textContent = 'No matching jobs';
+        } else {
+          const first = startIndex + 1;
+          const last = startIndex + visible.size;
+          resultsSummary.textContent = `Showing ${first}–${last} of ${total} open ${total === 1 ? 'role' : 'roles'}`;
+        }
+      }
+
+      renderPagination(totalPages);
+    }
+
+    function syncUrlWithFilters(): void {
+      const url = new URL(window.location.href);
+      const params = url.searchParams;
+      const setOrDelete = (key: string, value: string): void => {
+        if (value) params.set(key, value);
+        else params.delete(key);
+      };
+      setOrDelete('q', valueOf(searchInput));
+      setOrDelete('platform', valueOf(platformSelect));
+      setOrDelete('role', valueOf(categorySelect));
+      setOrDelete('region', valueOf(regionSelect));
+      const query = params.toString();
+      const next = `${url.pathname}${query ? `?${query}` : ''}${url.hash}`;
+      window.history.replaceState(window.history.state, '', next);
+    }
+
+    function applyFiltersFromUrl(): void {
+      const params = new URLSearchParams(window.location.search);
+      if (searchInput) searchInput.value = params.get('q') || '';
+      if (platformSelect) platformSelect.value = params.get('platform') || '';
+      if (categorySelect) categorySelect.value = params.get('role') || '';
+      if (regionSelect) regionSelect.value = params.get('region') || '';
+      currentPage = 1;
+      render();
+    }
+
+    function resetFilters(): void {
+      if (searchInput) searchInput.value = '';
+      if (platformSelect) platformSelect.value = '';
+      if (categorySelect) categorySelect.value = '';
+      if (regionSelect) regionSelect.value = '';
+      currentPage = 1;
+      render();
+      syncUrlWithFilters();
+    }
+
+    const handleFilterChange = (): void => {
+      currentPage = 1;
+      render();
+      syncUrlWithFilters();
+      ensureResultsVisible();
+    };
+
+    searchInput?.addEventListener('focus', anchorSearchPanel);
+    searchInput?.addEventListener('input', handleFilterChange);
+    platformSelect?.addEventListener('change', handleFilterChange);
+    categorySelect?.addEventListener('change', handleFilterChange);
+    regionSelect?.addEventListener('change', handleFilterChange);
+    clearButton?.addEventListener('click', () => {
+      resetFilters();
+      searchInput?.focus();
+    });
+    emptyClearButton?.addEventListener('click', () => {
+      resetFilters();
+      if (jobsSection) jobsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    window.addEventListener('popstate', applyFiltersFromUrl);
+
+    applyFiltersFromUrl();
+  </script>
+</BaseLayout>

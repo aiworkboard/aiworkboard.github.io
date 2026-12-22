@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import jobsData from '../../data/jobs.json';
+import {
+  getActiveSearchKeywords,
+  type ActiveSearchKeyword,
+  type Job,
+  withBase,
+} from '../../utils/taxonomy';
+
+const jobs = jobsData as Job[];
+
+export function getStaticPaths() {
+  const allJobs = jobsData as Job[];
+  return getActiveSearchKeywords(allJobs).map((search) => ({
+    params: { slug: search.slug },
+    props: { search },
+  }));
+}
+
+interface Props {
+  search: ActiveSearchKeyword;
+}
+
+const { search } = Astro.props as Props;
+const activeSearches = getActiveSearchKeywords(jobs);
+const relatedSearches = activeSearches.filter((item) => item.slug !== search.slug);
+const platformsHiring = new Set(search.jobs.map((job) => job.platform_slug)).size;
+const metaTitle = `Remote ${search.label} AI Training Jobs – ${search.count} Open Roles`;
+const metaDescription = `Find ${search.count} remote ${search.label} AI training and data annotation jobs across Mercor, Micro1, Begun, and Terac. Compare pay, platforms, and apply in minutes.`;
+const liveSearchUrl = `${withBase('/')}?q=${encodeURIComponent(search.query)}#jobs`;
+---
+
+<BaseLayout title={metaTitle} description={metaDescription}>
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Search</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">{search.label}</span>
+      </nav>
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+            Popular search
+          </span>
+          <h1 class="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Remote {search.label} AI Training Jobs
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+            Browse remote {search.label.toLowerCase()} roles on AI training, data annotation, and model evaluation projects.
+            Compare pay rates across platforms and apply directly — listings are refreshed twice a day.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-800">
+              {search.count} open {search.count === 1 ? 'role' : 'roles'}
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-800">
+              {platformsHiring} {platformsHiring === 1 ? 'platform' : 'platforms'} hiring
+            </span>
+            <a
+              href={liveSearchUrl}
+              class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 font-semibold text-white transition hover:bg-indigo-600"
+            >
+              Open in live search
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-indigo-100 bg-indigo-50/70 p-6">
+          <h2 class="font-heading text-base font-bold text-slate-900">About {search.label} roles</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            {search.label} projects typically ask you to create, review, or grade examples in your field, write
+            structured prompts, and explain your reasoning. Pay ranges from entry-level annotation work to
+            specialist projects for experienced professionals, and most roles are fully remote with flexible hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Open positions</p>
+        <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900">
+          Latest {search.label} roles
+        </h2>
+      </div>
+      <a href={withBase('/#jobs')} class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-800">
+        See all jobs →
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {search.jobs.map((job) => (
+        <JobCard job={job} />
+      ))}
+    </div>
+  </section>
+
+  {relatedSearches.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+        <h2 class="font-heading text-lg font-bold text-slate-900">Related searches</h2>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          {relatedSearches.map((item) => (
+            <a
+              href={withBase(`/search/${item.slug}/`)}
+              class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+            >
+              {item.label}
+              <span class="text-xs text-slate-400">{item.count}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

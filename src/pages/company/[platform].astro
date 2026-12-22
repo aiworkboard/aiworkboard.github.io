@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import jobsData from '../../data/jobs.json';
+import {
+  PLATFORMS,
+  type Job,
+  type PlatformMeta,
+  countBySlug,
+  formatDate,
+  latestUpdatedAt,
+  sortJobs,
+  withBase,
+} from '../../utils/taxonomy';
+
+const jobs = jobsData as Job[];
+
+export function getStaticPaths() {
+  return PLATFORMS.map((platform) => ({
+    params: { platform: platform.slug },
+    props: { platform },
+  }));
+}
+
+interface Props {
+  platform: PlatformMeta;
+}
+
+const { platform } = Astro.props as Props;
+const platformJobs = sortJobs(jobs.filter((job) => job.platform_slug === platform.slug));
+const otherPlatforms = PLATFORMS.filter((item) => item.slug !== platform.slug);
+const categoryBreakdown = Object.entries(
+  platformJobs.reduce<Record<string, number>>((counts, job) => {
+    const key = job.category || 'General Annotation';
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {}),
+).sort((a, b) => b[1] - a[1]);
+const payExamples = Array.from(
+  new Set(platformJobs.map((job) => job.pay).filter((pay) => pay && pay !== 'Pay not listed')),
+).slice(0, 4);
+const lastUpdated = latestUpdatedAt(platformJobs);
+const platformCounts = countBySlug(jobs, 'platform_slug');
+---
+
+<BaseLayout
+  title={`${platform.name} Jobs – Remote AI Training & Data Annotation Roles`}
+  description={`${platform.description} Browse ${platformJobs.length} open ${platform.name} roles, typical pay of ${platform.payRange}, and apply directly.`}
+>
+  <section class={`border-b border-slate-200 ${platform.softClass}`}>
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/#browse')} class="transition hover:text-indigo-700">Companies</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">{platform.name}</span>
+      </nav>
+
+      <div class="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="flex items-start gap-4">
+          <span class={`grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-xl font-bold shadow-sm sm:h-20 sm:w-20 sm:text-2xl ${platform.monogramClass}`}>
+            {platform.monogram}
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-500">Company profile</p>
+            <h1 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              {platform.name} jobs
+            </h1>
+            <p class="mt-1.5 text-sm font-semibold text-slate-600">{platform.tagline}</p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href={platform.website}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+              >
+                Visit {platform.name}
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href={platform.website}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+              >
+                View open roles on {platform.name}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <dl class="grid w-full gap-3 sm:grid-cols-3 lg:w-auto lg:min-w-[26rem]">
+          <div class="rounded-2xl border border-white/70 bg-white/80 p-4 backdrop-blur">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Open roles</dt>
+            <dd class="mt-1 font-heading text-2xl font-bold text-slate-900">{platformJobs.length}</dd>
+          </div>
+          <div class="rounded-2xl border border-white/70 bg-white/80 p-4 backdrop-blur">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Typical pay</dt>
+            <dd class="mt-1 text-sm font-bold leading-8 text-slate-900">{platform.payRange}</dd>
+          </div>
+          <div class="rounded-2xl border border-white/70 bg-white/80 p-4 backdrop-blur">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Listings updated</dt>
+            <dd class="mt-1 text-sm font-semibold leading-8 text-slate-900">
+              {lastUpdated ? formatDate(lastUpdated) : 'Awaiting sync'}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+        <h2 class="font-heading text-xl font-bold text-slate-900">Platform overview</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">{platform.longDescription}</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Work style</p>
+            <p class="mt-1 text-sm font-semibold text-slate-900">Remote &amp; flexible</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Applying</p>
+            <p class="mt-1 text-sm font-semibold text-slate-900">Profile + screening</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Official site</p>
+            <a
+              href={platform.website}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="mt-1 block truncate text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+            >
+              {platform.website.replace(/^https?:\/\//, '')}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+        <h2 class="font-heading text-xl font-bold text-slate-900">Typical pay ranges</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          {platform.name} roles listed here typically pay around
+          <strong class="font-semibold text-slate-900">{platform.payRange}</strong>, depending on expertise,
+          project length, and location.
+        </p>
+
+        {payExamples.length > 0 && (
+          <div class="mt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pay on open roles</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {payExamples.map((pay) => (
+                <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                  {pay}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {categoryBreakdown.length > 0 && (
+          <div class="mt-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Hiring by category</p>
+            <ul class="mt-2 space-y-1.5">
+              {categoryBreakdown.map(([name, count]) => (
+                <li class="flex items-center justify-between gap-3 text-sm text-slate-600">
+                  <span>{name}</span>
+                  <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{count}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section id="open-roles" class="mx-auto max-w-7xl scroll-mt-24 px-4 pb-12 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">{platform.name} careers</p>
+        <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900">
+          Open roles at {platform.name}
+        </h2>
+      </div>
+      <span class="text-sm font-medium text-slate-500">
+        {platformJobs.length} {platformJobs.length === 1 ? 'role' : 'roles'} listed
+      </span>
+    </div>
+
+    {platformJobs.length > 0 ? (
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {platformJobs.map((job) => (
+          <JobCard job={job} />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+        <h3 class="font-heading text-lg font-bold text-slate-900">No open {platform.name} roles right now</h3>
+        <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+          {platform.name} listings are refreshed twice a day. Check back soon or explore the other platforms we track.
+        </p>
+        <a
+          href={withBase('/#jobs')}
+          class="mt-5 inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+        >
+          Browse all jobs
+        </a>
+      </div>
+    )}
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+      <h2 class="font-heading text-lg font-bold text-slate-900">Compare other platforms</h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {otherPlatforms.map((item) => (
+          <a
+            href={withBase(`/company/${item.slug}/`)}
+            class="group flex items-center gap-3 rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-200 hover:bg-slate-50"
+          >
+            <span class={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-bold ${item.monogramClass}`}>
+              {item.monogram}
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-semibold text-slate-900 group-hover:text-indigo-700">{item.name}</span>
+              <span class="block text-xs text-slate-500">
+                {platformCounts[item.slug] ?? 0} open · {item.payRange}
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
