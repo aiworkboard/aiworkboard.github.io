@@ -216,3 +216,49 @@ test('unknown endpoints are not forwarded', async () => {
   const response = await worker.fetch(req('/v1/embeddings', { method: 'POST', body: '{}' }), env());
   assert.equal(response.status, 404);
 });
+
+test('scheduled handler dispatches the sync workflow with the server token', async () => {
+  const calls = [];
+  await withFetchMock(
+    async (url, init) => {
+      calls.push({ url: String(url), init });
+      return new Response(null, { status: 204 });
+    },
+    async () => {
+      await worker.scheduled(
+        {},
+        env({
+          GITHUB_DISPATCH_TOKEN: 'github-test-token',
+          GITHUB_REPO: 'aiworkboard/aiworkboard.github.io',
+          GITHUB_WORKFLOW: 'sync-and-deploy.yml',
+        }),
+      );
+    },
+  );
+  assert.equal(calls.length, 1);
+  assert.equal(
+    calls[0].url,
+    'https://api.github.com/repos/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/dispatches',
+  );
+  assert.equal(calls[0].init.method, 'POST');
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer github-test-token');
+  assert.equal(calls[0].init.headers['X-GitHub-Api-Version'], '2022-11-28');
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    ref: 'main',
+    inputs: { bsky_follow_dry_run: 'false' },
+  });
+});
+
+test('scheduled handler does nothing without a dispatch token', async () => {
+  let called = false;
+  await withFetchMock(
+    async () => {
+      called = true;
+      return new Response(null, { status: 204 });
+    },
+    async () => {
+      await worker.scheduled({}, env({ GITHUB_DISPATCH_TOKEN: '' }));
+    },
+  );
+  assert.equal(called, false);
+});

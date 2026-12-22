@@ -198,7 +198,37 @@ async function handleChat(request, env, origin) {
   });
 }
 
+async function dispatchGitHubWorkflow(env) {
+  if (!env.GITHUB_DISPATCH_TOKEN) return;
+  const repo = String(env.GITHUB_REPO || 'aiworkboard/aiworkboard.github.io');
+  const workflow = String(env.GITHUB_WORKFLOW || 'sync-and-deploy.yml');
+  const response = await fetch(
+    `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'aiworkboard-bob-worker',
+      },
+      body: JSON.stringify({
+        ref: 'main',
+        inputs: { bsky_follow_dry_run: 'false' },
+      }),
+    },
+  );
+  if (!response.ok) {
+    console.error(`GitHub workflow dispatch failed with HTTP ${response.status}.`);
+  }
+}
+
 export default {
+  async scheduled(controller, env = {}) {
+    await dispatchGitHubWorkflow(env);
+  },
+
   async fetch(request, env = {}) {
     const url = new URL(request.url);
     const origin = nextAllowedOrigin(request, env);

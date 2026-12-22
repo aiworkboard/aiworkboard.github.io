@@ -10,3 +10,8 @@ ALLOWED_ORIGINS = "https://aiworkboard.github.io,http://127.0.0.1:4321,http://lo
 MAX_BODY_BYTES = "200000"
 MAX_OUTPUT_TOKENS = "1400"
 RATE_LIMIT_PER_MINUTE = "20"
+GITHUB_REPO = "aiworkboard/aiworkboard.github.io"
+GITHUB_WORKFLOW = "sync-and-deploy.yml"
+
+[triggers]
+crons = ["0 * * * *"]
