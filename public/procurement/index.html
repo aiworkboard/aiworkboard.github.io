@@ -3,19 +3,213 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Redirecting to Sourcing Desk — Open Procurement</title>
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href="https://isgudtek.github.io/procurement/" />
-    <meta http-equiv="refresh" content="0; url=https://isgudtek.github.io/procurement/" />
-    <script>location.replace("https://isgudtek.github.io/procurement/");</script>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f7f5; color: #12201f; font: 16px/1.6 system-ui, sans-serif; padding: 24px; text-align: center; }
-      a { color: #0f766e; font-weight: 700; }
-    </style>
+    <title>Sourcing Desk — Open Procurement for AI Training Work</title>
+    <meta
+      name="description"
+      content="A buyer-side Open Agentic Web procurement page. Describe AI training or data annotation work, let the agent query connected provider networks, compare offers, and accept an apply link yourself."
+    />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="agent-manifest" href="agent-manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="site.js"></script>
   </head>
   <body>
-    <p>
-      Redirecting to <a href="https://isgudtek.github.io/procurement/">Sourcing Desk — Open Procurement</a>…
-    </p>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./" aria-label="Sourcing Desk home">
+          <span class="brand-mark" aria-hidden="true">SD</span>
+          <span class="brand-copy">
+            <strong>Sourcing Desk</strong>
+            <small>Open procurement · mock build</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#provider">Provider network</a>
+          <a href="#workspace">Procurement chat</a>
+          <a href="#handoff">Apply handoff</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Buyer-side agent for AI training work</p>
+          <h1 id="hero-title">Tell us the work.<br /><span>We'll source the offers.</span></h1>
+          <p class="lede">
+            Sourcing Desk asks connected provider agents for current listings, compares what they return, and stops at
+            the handoff: <strong>you</strong> decide whether to accept the apply link.
+          </p>
+          <div class="pills" aria-label="How this works">
+            <span><strong>1</strong> live provider</span>
+            <span><strong>Read-only</strong> sourcing</span>
+            <span><strong>0</strong> auto-applications</span>
+          </div>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span class="stamp-ring"></span>
+          <span class="stamp-text">Open Agentic Web<br />provider ↔ buyer</span>
+        </div>
+      </section>
+
+      <section id="provider" class="provider-band wrap" aria-labelledby="provider-title">
+        <div class="provider-card">
+          <div class="provider-card-head">
+            <div>
+              <p class="eyebrow">Connected provider network</p>
+              <h2 id="provider-title">AIworkboard</h2>
+            </div>
+            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Live</span>
+          </div>
+          <p class="provider-desc">
+            Bob, the AIworkboard provider agent, searches current remote AI training, data annotation, and model
+            evaluation jobs and returns grounded listings, pay details, caveats, and apply links.
+          </p>
+          <div class="provider-meta">
+            <span>Provider agent <strong>Bob</strong></span>
+            <span>Network URL <code>aiworkboard.github.io/aiworkboard</code></span>
+          </div>
+          <div class="provider-links">
+            <a href="https://aiworkboard.github.io/aiworkboard" target="_blank" rel="noopener noreferrer">
+              Inspect provider network <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://aiworkboard.github.io/bob/" target="_blank" rel="noopener noreferrer">
+              Open Bob's entry page <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flow-card" aria-label="Procurement flow">
+          <p class="eyebrow">How the negotiation runs</p>
+          <ol class="mini-flow">
+            <li><span>01</span><div><strong>Brief</strong><small>Role, skills, pay, timing, constraints.</small></div></li>
+            <li><span>02</span><div><strong>Provider call</strong><small>After you approve the consent card.</small></div></li>
+            <li><span>03</span><div><strong>Compare</strong><small>Offers come back as grounded links.</small></div></li>
+            <li><span>04</span><div><strong>Handoff</strong><small>You accept an apply link. Nothing is submitted for you.</small></div></li>
+          </ol>
+          <p class="demo-note">
+            This is a mock procurement page for the Open Agentic Web challenge. AIworkboard is the only provider in
+            this build.
+          </p>
+        </div>
+      </section>
+
+      <section class="brief-row wrap" aria-label="Example briefs">
+        <span class="brief-label">Try a brief</span>
+        <button type="button" class="brief-chip" data-sample="Find remote Python jobs on Mercor. Include pay, detail links, and apply links.">
+          Remote Python roles on Mercor
+        </button>
+        <button type="button" class="brief-chip" data-sample="Find entry-level, one-time data annotation work with a fixed fee.">
+          One-time data annotation
+        </button>
+        <button type="button" class="brief-chip" data-sample="Compare two healthcare AI training roles and how they pay.">
+          Compare healthcare roles
+        </button>
+      </section>
+
+      <section id="workspace" class="workspace wrap" aria-labelledby="chat-title">
+        <div class="chat-card">
+          <header class="chat-head">
+            <div class="chat-identity">
+              <span class="agent-avatar" aria-hidden="true">S</span>
+              <div>
+                <p class="eyebrow">Sourcing agent</p>
+                <h2 id="chat-title">Procurement chat</h2>
+              </div>
+            </div>
+            <span class="provider-tag">Provider · AIworkboard</span>
+          </header>
+          <p class="chat-intro">
+            Describe the work you need sourced. The agent can call the AIworkboard provider network, read this
+            page's provider directory, and compare what comes back. It cannot apply for you.
+          </p>
+          <p id="assistant-status" role="status">
+            Connecting Sourcing Desk… If this message stays, the agent could not load. You can still inspect the
+            provider network above.
+          </p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents" class="agents-hidden"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+          <p class="chat-foot">
+            Default inference is paid for by this page's Worker; Gemini Nano (local) is available under AI model
+            settings and runs on-device in Chrome. Your messages and the provider facts the agent reads go to the
+            selected model provider. You approve the first provider contact on a consent card.
+          </p>
+        </div>
+
+        <aside class="rail" aria-label="Negotiation and apply handoff">
+          <section class="rail-card stage-card" aria-labelledby="stage-title">
+            <div class="rail-head">
+              <p class="eyebrow">Negotiation</p>
+              <span class="rail-badge">live</span>
+            </div>
+            <h2 id="stage-title">From brief to handoff</h2>
+            <ol class="stages" id="stage-list">
+              <li data-stage="brief" class="is-active">
+                <span class="stage-num">01</span>
+                <div><strong>Brief received</strong><small>Tell the agent what work you need.</small></div>
+              </li>
+              <li data-stage="source">
+                <span class="stage-num">02</span>
+                <div><strong>Asking the provider</strong><small>One live network: AIworkboard.</small></div>
+              </li>
+              <li data-stage="compare">
+                <span class="stage-num">03</span>
+                <div><strong>Comparing offers</strong><small>Only links and facts from provider replies.</small></div>
+              </li>
+              <li data-stage="handoff">
+                <span class="stage-num">04</span>
+                <div><strong>Awaiting your acceptance</strong><small>Open an apply link only if you choose to.</small></div>
+              </li>
+            </ol>
+          </section>
+
+          <section id="handoff" class="rail-card handoff-card" aria-labelledby="handoff-title">
+            <div class="rail-head">
+              <p class="eyebrow">Apply handoff</p>
+              <span class="count" id="handoff-count">0 links</span>
+            </div>
+            <h2 id="handoff-title">Offers on the table</h2>
+            <p id="handoff-empty" class="muted">
+              Links from provider replies appear here. Nothing opens until you choose to accept one.
+            </p>
+            <div id="handoff-list" class="handoff-list"></div>
+            <p id="handoff-status" class="handoff-status" role="status" aria-live="polite"></p>
+            <p class="handoff-note">Accepting opens the link in a new tab. This page never submits an application.</p>
+          </section>
+
+          <section class="rail-card fact-card" aria-label="Build facts">
+            <p class="eyebrow">This build</p>
+            <ul class="fact-list">
+              <li><strong>1</strong><span>connected provider network</span></li>
+              <li><strong>Read-only</strong><span>provider contact and sourcing</span></li>
+              <li><strong>2 paths</strong><span>default inference or local Gemini Nano</span></li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <p>
+        Sourcing Desk is a mock buyer-side entry page for the Open Agentic Web challenge. Read the
+        <a href="agent-manifest.json">agent manifest</a> and
+        <a href="procurement.network.json">network definition</a>. Provider network:
+        <a href="https://aiworkboard.github.io/aiworkboard">AIworkboard</a>. Applying may use a referral link at no
+        extra cost to you.
+      </p>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,81 @@
+{
+  "brand": "Sourcing Desk \u2014 Open Procurement",
+  "networks": [
+    {
+      "name": "procurement",
+      "front_man": "procurement_agent",
+      "hocon": "./procurement.network.json",
+      "description": "Sourcing Desk is a buyer-side procurement agent. Describe the AI training or data annotation work you need; it asks connected provider networks for offers, compares what they return, and lets you accept an apply link yourself.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "procurement"
+      ],
+      "sample_queries": [
+        "Find remote Python jobs on Mercor. Include pay, detail links, and apply links.",
+        "I need entry-level, one-time data annotation work under a fixed budget.",
+        "Compare two healthcare AI training roles and tell me how each pays.",
+        "Which provider networks are connected on this page?",
+        "Refine that search to remote work only and show the cheapest options."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://aiworkboard-bob.tazzcderq.workers.dev/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.tokenfactory.eu-south1.nebius.com/v1"
+  },
+  "allowed_peers": [
+    "https://aiworkboard.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the provider network in allowed_peers after visitor consent. The visitor accepts an apply link manually; nothing is submitted automatically."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "procurement",
+    "front_man": "procurement_agent",
+    "available": false,
+    "reason": "This is a static demo bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "procurement",
+        "front_man": "procurement_agent",
+        "aliases": [
+          "procurement",
+          "sourcing_desk"
+        ],
+        "url": "procurement"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_procurement_state"
+    ]
+  }
+}
