@@ -5,7 +5,7 @@ Credentials come from repository secrets (never logged or committed):
   BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
 
 Flags / environment:
-  --count N / BSKY_FOLLOW_COUNT=25   number of new experts to follow per run
+  --count N / BSKY_FOLLOW_COUNT=20   number of new experts to follow per run
   --dry-run / BSKY_FOLLOW_DRY_RUN=1  preview the shortlist without following
   BSKY_FOLLOW_DELAY=2.0              seconds between follow writes
 """
@@ -31,7 +31,7 @@ from config import BSKY_FOLLOW_STATE_PATH, USER_AGENT  # noqa: E402
 
 PUBLIC_API = "https://public.api.bsky.app/xrpc"
 AUTH_API = "https://bsky.social/xrpc"
-DEFAULT_COUNT = 25
+DEFAULT_COUNT = 20
 DEFAULT_DELAY = 2.0
 MIN_FOLLOWERS = 10
 MIN_POSTS = 3
@@ -263,7 +263,7 @@ def is_excluded_actor(text: str, handle: str, labels: list[Any] | None = None) -
     return False
 
 
-def search_candidates(session: Any, jwt: str | None, excluded: set[str]) -> dict[str, dict[str, Any]]:
+def search_candidates(session: Any, jwt: str | None, excluded: set[str], page_depth: int = 1) -> dict[str, dict[str, Any]]:
     candidates: dict[str, dict[str, Any]] = {}
     for query in SEARCH_QUERIES:
         try:
@@ -279,7 +279,7 @@ def search_candidates(session: Any, jwt: str | None, excluded: set[str]) -> dict
             if not did or not handle or did in excluded:
                 continue
             text = profile_text(actor)
-            if is_excluded_actor(text, handle, actor.get("labels") if isinstance(actor.get("labels"), list) else []):
+            if is_excluded_actor(text, handle, []):
                 continue
             entry = candidates.get(did)
             if entry is None:
@@ -292,9 +292,42 @@ def search_candidates(session: Any, jwt: str | None, excluded: set[str]) -> dict
                     "matched_queries": [],
                 }
                 candidates[did] = entry
-            entry["query_hits"] = int(entry["query_hits"]) + 1
+            entry["query_hits"] += 1
             if query not in entry["matched_queries"]:
                 entry["matched_queries"].append(query)
+        for _ in range(page_depth - 1):
+            cursor = data.get("cursor")
+            if not cursor:
+                break
+            try:
+                data = api_get(session, "app.bsky.actor.searchActors", {"q": query, "limit": 50, "cursor": cursor}, jwt)
+            except Exception as exc:
+                print(f"Warning: search page failed for {query!r}: {exc}", flush=True)
+                break
+            for actor in data.get("actors") or []:
+                if not isinstance(actor, dict):
+                    continue
+                did = str(actor.get("did") or "")
+                handle = str(actor.get("handle") or "")
+                if not did or not handle or did in excluded:
+                    continue
+                text = profile_text(actor)
+                if is_excluded_actor(text, handle, []):
+                    continue
+                entry = candidates.get(did)
+                if entry is None:
+                    entry = {
+                        "did": did,
+                        "handle": handle,
+                        "displayName": str(actor.get("displayName") or ""),
+                        "description": str(actor.get("description") or ""),
+                        "query_hits": 0,
+                        "matched_queries": [],
+                    }
+                    candidates[did] = entry
+                entry["query_hits"] += 1
+                if query not in entry["matched_queries"]:
+                    entry["matched_queries"].append(query)
         time.sleep(0.08)
     return candidates
 
@@ -303,6 +336,10 @@ def enrich_profiles(
     session: Any,
     entries: list[dict[str, Any]],
     jwt: str | None,
+    min_followers: int = 10,
+    min_posts: int = 3,
+    apply_ratio_filters: bool = True,
+    require_role: bool = True,
 ) -> list[dict[str, Any]]:
     by_did = {entry["did"]: entry for entry in entries}
     enriched: list[dict[str, Any]] = []
@@ -334,14 +371,14 @@ def enrich_profiles(
             followers = int(profile.get("followersCount") or 0)
             following = int(profile.get("followsCount") or 0)
             posts = int(profile.get("postsCount") or 0)
-            if followers < MIN_FOLLOWERS or posts < MIN_POSTS:
+            if followers < min_followers or posts < min_posts:
                 continue
-            if followers < 50 and following > 1000:
+            if apply_ratio_filters and followers < 50 and following > 1000:
                 continue
-            if followers < 1000 and following > 5000:
+            if apply_ratio_filters and followers < 1000 and following > 5000:
                 continue
             relevance = bio_score(text) + min(float(entry["query_hits"]), 6.0) * 0.35
-            if not passes_role_filter(text):
+            if require_role and not passes_role_filter(text):
                 continue
             entry.update(
                 {
@@ -390,42 +427,62 @@ def shortlist_candidates(
     excluded: set[str],
     wanted: int,
 ) -> list[dict[str, Any]]:
-    all_candidates = search_candidates(session, jwt, excluded)
-    print(f"Search found {len(all_candidates)} unique candidate profiles before filtering.", flush=True)
-    # Pre-rank on cheap signals before spending profile/feed requests.
-    prefiltered: list[dict[str, Any]] = []
-    for entry in all_candidates.values():
-        text = profile_text(entry)
-        relevance = bio_score(text) + min(float(entry.get("query_hits") or 0), 6.0) * 0.35
-        if not passes_role_filter(text):
-            continue
-        entry["pre_score"] = relevance
-        prefiltered.append(entry)
-    prefiltered.sort(key=lambda item: (item["pre_score"], item.get("query_hits") or 0), reverse=True)
-    prefiltered = prefiltered[: max(PREFILTER_LIMIT, wanted * 5)]
-
-    enriched = enrich_profiles(session, prefiltered, jwt)
-    enriched.sort(key=lambda item: (item["final_score"], item["followers"]), reverse=True)
-    inspected: list[dict[str, Any]] = []
-    for candidate in enriched[: max(wanted * 4, 80)]:
-        days = latest_post_days(session, candidate["did"], jwt)
-        if days is not None and days > MAX_ACTIVE_DAYS:
-            continue
-        candidate["last_post_days"] = days
-        if days is not None:
-            if days <= 30:
-                candidate["final_score"] += 2.5
-            elif days <= 90:
-                candidate["final_score"] += 1.0
-            elif days <= 180:
-                candidate["final_score"] += 0.3
-        inspected.append(candidate)
-        time.sleep(0.05)
-    inspected.sort(
-        key=lambda item: (item["final_score"], item["followers"], item["handle"].lower()),
-        reverse=True,
-    )
-    return inspected[:wanted]
+    TIERS = [
+        {"min_score": 4.0, "require_ai_signal": True, "max_days": 180, "desc": "strict"},
+        {"min_score": 2.0, "require_ai_signal": True, "max_days": 365, "desc": "relaxed"},
+        {"min_score": 0.0, "require_ai_signal": True, "max_days": None, "desc": "ai-only"},
+        {"min_score": 0.0, "require_ai_signal": False, "max_days": None, "desc": "non-spam"},
+    ]
+    accumulated: list[dict[str, Any]] = []
+    accumulated_ids: set[str] = set()
+    for tier in TIERS:
+        all_candidates = search_candidates(session, jwt, excluded, page_depth=3 if tier["desc"] == "non-spam" else 1)
+        # Pre-filter on cheap signals
+        prefiltered: list[dict[str, Any]] = []
+        for entry in all_candidates.values():
+            text = profile_text(entry)
+            ai = bool(AI_SIGNAL_RE.search(text))
+            relevance = bio_score(text) + min(float(entry.get("query_hits") or 0), 6.0) * 0.35
+            if tier["require_ai_signal"] and not ai:
+                continue
+            if tier["min_score"] is not None and relevance < tier["min_score"]:
+                continue
+            if not is_excluded_actor(text, entry["handle"], []):
+                prefiltered.append(entry)
+        # Enrich profiles with tier-aware settings
+        enriched = enrich_profiles(
+            session, prefiltered, jwt,
+            min_followers=3 if tier["desc"] in ("ai-only", "non-spam") else 10,
+            min_posts=1 if tier["desc"] in ("ai-only", "non-spam") else 3,
+            apply_ratio_filters=tier["desc"] != "non-spam",
+            require_role=tier["desc"] != "non-spam",
+        )
+        # Activity check (skip for last tier)
+        if tier["max_days"] is not None:
+            now = datetime.now(timezone.utc)
+            for c in enriched:
+                days = latest_post_days(session, c["did"], jwt)
+                if days is not None and days > tier["max_days"]:
+                    c["_filtered_out_days"] = True
+                else:
+                    c["_filtered_out_days"] = False
+        # Collect until wanted
+        for c in enriched:
+            if len(accumulated) >= wanted:
+                break
+            did = c["did"]
+            if did in accumulated_ids:
+                continue
+            if tier["desc"] == "non-spam" or not c.get("_filtered_out_days", False):
+                c["tier"] = tier["desc"]
+                accumulated.append(c)
+                accumulated_ids.add(did)
+        if len(accumulated) >= wanted:
+            break
+    # Sort by tier priority then by final_score desc
+    tier_order = {"strict": 0, "relaxed": 1, "ai-only": 2, "non-spam": 3}
+    accumulated.sort(key=lambda c: (tier_order.get(c.get("tier", "strict"), 0), c.get("final_score", 0)), reverse=False)
+    return accumulated[:wanted]
 
 
 def print_shortlist(candidates: list[dict[str, Any]], dry_run: bool) -> None:
@@ -473,13 +530,13 @@ def main() -> int:
         try:
             count = int(sys.argv[sys.argv.index("--count") + 1])
         except (ValueError, IndexError):
-            print("Invalid --count value; using default 25.", flush=True)
+            print("Invalid --count value; using default 20.", flush=True)
     env_count = os.environ.get("BSKY_FOLLOW_COUNT", "").strip()
     if env_count:
         try:
             count = int(env_count)
         except ValueError:
-            print(f"Invalid BSKY_FOLLOW_COUNT={env_count!r}; using default 25.", flush=True)
+            print(f"Invalid BSKY_FOLLOW_COUNT={env_count!r}; using default 20.", flush=True)
     count = max(1, min(count, 50))
 
     try:
@@ -530,6 +587,9 @@ def main() -> int:
     new_attempted: set[str] = set()
     for index, candidate in enumerate(selected, start=1):
         ok, status, detail = follow_actor(session, str(jwt), did, candidate["did"])
+        if status == 429:
+            print(f"[429 rate-limited] stopping follows at [{index}/{len(selected)}]", flush=True)
+            break
         new_attempted.add(candidate["did"])
         if ok:
             succeeded.append(candidate["handle"])
@@ -545,7 +605,11 @@ def main() -> int:
         if index < len(selected) and delay:
             time.sleep(delay)
 
-    save_state(stored_followed, attempted | new_attempted)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    sd = stored_followed.get("daily_counts", {})
+    sd[today] = sd.get(today, 0) + len(succeeded)
+    saved = {"followed_dids": sorted(stored_followed), "attempted_dids": sorted(attempted | new_attempted), "daily_counts": sd}
+    save_state(saved)
     print(
         f"\nDone: followed {len(succeeded)}, failed {len(failed)}. "
         f"State saved to {BSKY_FOLLOW_STATE_PATH}.",

@@ -11,7 +11,7 @@ on:
       bsky_follow_count:
         description: 'Number of new experts to follow this run'
         type: string
-        default: '25'
+        default: '20'
       bsky_follow_dry_run:
         description: 'Preview the follow shortlist without following'
         type: boolean
