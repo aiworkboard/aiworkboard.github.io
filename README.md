@@ -41,7 +41,7 @@ _Apply links may be affiliate links. They cost you nothing extra and help keep t
 <!-- JOBS:END -->
 
 <!-- README:TOP:START -->
-[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-846-indigo)](https://aiworkboard.github.io/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://aiworkboard.github.io/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://aiworkboard.github.io/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://aiworkboard.github.io/) [![Sync and deploy](https://github.com/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/aiworkboard/aiworkboard.github.io/blob/main/LICENSE)
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-843-indigo)](https://aiworkboard.github.io/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://aiworkboard.github.io/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://aiworkboard.github.io/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://aiworkboard.github.io/) [![Sync and deploy](https://github.com/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/aiworkboard/aiworkboard.github.io/actions/workflows/sync-and-deploy.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/aiworkboard/aiworkboard.github.io/blob/main/LICENSE)
 
 A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.
 
@@ -51,7 +51,7 @@ A zero-cost, fully automated job board for remote AI training, data annotation, 
 | --- | --- | --- | --- | --- |
 | **Mercor** | $20–$100+/hr | 366 | [View Mercor roles →](https://aiworkboard.github.io/company/mercor/) | [Apply on Mercor →](https://mercor.com/?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 | **Micro1** | $15–$80/hr | 371 | [View Micro1 roles →](https://aiworkboard.github.io/company/micro1/) | [Apply on Micro1 →](https://micro1.ai/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
-| **Begun** | $18–$75/hr | 63 | [View Begun roles →](https://aiworkboard.github.io/company/begun/) | [Apply on Begun →](https://app.begun.com/refer/4pwfp1djufvv) |
+| **Begun** | $18–$75/hr | 60 | [View Begun roles →](https://aiworkboard.github.io/company/begun/) | [Apply on Begun →](https://app.begun.com/refer/4pwfp1djufvv) |
 | **Terac** | $20–$200/hr | 46 | [View Terac roles →](https://aiworkboard.github.io/company/terac/) | [Apply on Terac →](https://terac.com/refer/56cf2446) |
 
 ## Free Developer JSON & RSS Feeds
@@ -72,7 +72,7 @@ curl -s https://aiworkboard.github.io/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
-Last sync: Dec 23, 2026 19:36 UTC · 846 active jobs across 4 platforms.
+Last sync: Dec 23, 2026 20:31 UTC · 843 active jobs across 4 platforms.
 <!-- README:TOP:END -->
 
 ## What this project does
