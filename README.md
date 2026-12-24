@@ -29,13 +29,13 @@ Ranked by hourly-equivalent pay. Apply links go directly to each platform with t
 | [Infrastructure / Site Reliability Engineer (SRE)](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 | [Full Stack Engineer](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) |
 | [Environment Engineer: AI Agent Evaluation](https://work.mercor.com/jobs/list_AAABoonmh9Obk1B9yzVP0oAV?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoonmh9Obk1B9yzVP0oAV?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
-| [Developer Advocate](https://app.begun.com/opportunities/developer-advocate-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/developer-advocate-200-hr?ref=4pwfp1djufvv) |
 | [Cyber Engineer (3+ Years Experience)](https://work.mercor.com/jobs/list_AAABod-XpCFXW1KhVe9F8pnR?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $400/task | [Apply →](https://work.mercor.com/jobs/list_AAABod-XpCFXW1KhVe9F8pnR?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
-| [AI-Native Software Engineer, Paid Expert Panel](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) |
-| [AI Engineer](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) |
 | [Agency Management System Administrator / Technology Lead – Paid Research Interview](https://work.mercor.com/jobs/list_AAABod-dMPPOOMe1VJBKc7YT?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $380/task | [Apply →](https://work.mercor.com/jobs/list_AAABod-dMPPOOMe1VJBKc7YT?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Mechanical Design Engineer — Aerospace CNC Parts](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Software Engineering Expert](https://work.mercor.com/jobs/list_AAABoKOP6g9ZUjU9LdNBCqS7?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $70–$150/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoKOP6g9ZUjU9LdNBCqS7?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Pediatrician (MD)](https://work.mercor.com/jobs/list_AAABoT1vGd94TFFDINNPm6-H?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $150/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoT1vGd94TFFDINNPm6-H?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 
-Showing the 25 highest-paying of 220 open engineering & coding roles. [See all 220 roles →](https://aiworkboard.github.io/#jobs)
+Showing the 25 highest-paying of 212 open engineering & coding roles. [See all 212 roles →](https://aiworkboard.github.io/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
@@ -72,7 +72,7 @@ curl -s https://aiworkboard.github.io/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
-Last sync: Dec 24, 2026 18:31 UTC · 835 active jobs across 4 platforms.
+Last sync: Dec 24, 2026 19:31 UTC · 835 active jobs across 4 platforms.
 <!-- README:TOP:END -->
 
 ## What this project does
