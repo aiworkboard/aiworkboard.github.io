@@ -22,7 +22,13 @@ from config import INDEXNOW_KEY, OUTPUT_PATH, PLATFORM_ORDER, USER_AGENT  # noqa
 def main() -> int:
     board_url = scraper.resolve_web_app_url()
     jobs = scraper.load_existing(OUTPUT_PATH)
-    urls = [board_url, f"{board_url}sitemap.xml"]
+    urls = [
+        board_url,
+        f"{board_url}sitemap.xml",
+        f"{board_url}jobs.json",
+        f"{board_url}llms.txt",
+        f"{board_url}llms-full.txt",
+    ]
     for slug in scraper.CATEGORIES:
         urls.append(f"{board_url}roles/{slug}/")
     for slug in scraper.REGIONS:

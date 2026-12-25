@@ -341,6 +341,28 @@ CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
     ),
 ]
 
+# Strong title signals that override the ordered keyword rules (for example,
+# medical coders must not match the engineering keyword "coder").
+TITLE_CATEGORY_OVERRIDES: list[tuple[str, re.Pattern[str]]] = [
+    (
+        "healthcare-medical",
+        re.compile(
+            r"\b(?:medical (?:coder|coding|records?|billing)|"
+            r"(?:inpatient|outpatient) coder|icd[- ]?(?:9|10)|"
+            r"clinical documentation|certified (?:inpatient|outpatient|medical) coder|"
+            r"medication safety|clinician|hospitalist|physician)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "general-annotation",
+        re.compile(
+            r"\b(?:sales|account executive|gtm|go[- ]to[- ]market|business development)\b",
+            re.IGNORECASE,
+        ),
+    ),
+]
+
 # More specific regions are checked before the worldwide fallback.
 REGION_RULES: list[tuple[str, tuple[str, ...]]] = [
     (
@@ -815,7 +837,10 @@ def detect_category(text: str) -> str:
 
 
 def detect_category_for_job(title: str, full_text: str) -> str:
-    """Prefer keywords in the job title; fall back to the full description."""
+    """Prefer strong title signals and title keywords; fall back to the full description."""
+    for slug, pattern in TITLE_CATEGORY_OVERRIDES:
+        if pattern.search(title or ""):
+            return slug
     for slug, keywords in CATEGORY_RULES:
         for keyword in keywords:
             if keyword_in_text(title, keyword, allow_suffix=True):

@@ -12,6 +12,7 @@ import {
   withBase,
   type Job,
 } from '../../utils/taxonomy';
+import { parseBaseSalary } from '../../utils/pay';
 
 const jobs = jobsData as Job[];
 
@@ -58,11 +59,17 @@ const validThrough = Number.isNaN(updatedMs)
   ? undefined
   : new Date(updatedMs + 72 * 60 * 60 * 1000).toISOString();
 
+const baseSalary = parseBaseSalary(job.pay);
+const applicantLocation =
+  job.region_slug === 'open-worldwide'
+    ? { '@type': 'Country', name: 'Worldwide' }
+    : { '@type': 'AdministrativeArea', name: region.name };
+
 const jobPosting: Record<string, unknown> = {
   '@context': 'https://schema.org/',
   '@type': 'JobPosting',
   title: job.title,
-  description: `<p>${escapeHtml(job.description || job.title)}</p><p>Pay: ${escapeHtml(job.pay)}</p><p>Platform: ${escapeHtml(job.platform)}</p>`,
+  description: `<p>${escapeHtml(job.description || job.title)}</p><p>This is a 100% remote role.</p><p>Pay: ${escapeHtml(job.pay)}</p><p>Platform: ${escapeHtml(job.platform)}</p>`,
   datePosted: postedIso,
   ...(validThrough ? { validThrough } : {}),
   employmentType: 'CONTRACTOR',
@@ -72,6 +79,8 @@ const jobPosting: Record<string, unknown> = {
     sameAs: platform.website,
   },
   jobLocationType: 'TELECOMMUTE',
+  applicantLocationRequirements: applicantLocation,
+  ...(baseSalary ? { baseSalary } : {}),
   url: canonical,
   directApply: false,
   identifier: {
