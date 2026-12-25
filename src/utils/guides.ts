@@ -1,4 +1,6 @@
 import raw from '../../public/platforms.json';
+import sectorRaw from '../../public/sector-overview.json';
+import caveatsRaw from '../../public/listing-caveats.json';
 
 export interface KnowledgeField {
   value: string | string[] | number | null;
@@ -49,4 +51,52 @@ export function fieldValue(guide: PlatformGuide, key: string): string {
   const value = guide.fields[key]?.value;
   if (value === null || value === undefined) return '';
   return Array.isArray(value) ? value.join(', ') : String(value);
+}
+
+export type LooseField = { value?: unknown; basis?: string | null; sources?: string[] };
+export type LooseFields = Record<string, LooseField>;
+
+export interface SectorOverview {
+  asOf: string;
+  basisNote: string;
+  fields: LooseFields;
+}
+
+export interface ListingCaveats {
+  asOf: string;
+  basisNote: string;
+  fields: LooseFields;
+}
+
+export function loadSectorOverview(): SectorOverview {
+  const data = sectorRaw as { as_of?: string; basis_note?: string; fields?: LooseFields };
+  return {
+    asOf: data.as_of || '',
+    basisNote: data.basis_note || '',
+    fields: data.fields || {},
+  };
+}
+
+export function loadListingCaveats(): ListingCaveats {
+  const data = caveatsRaw as { as_of?: string; basis_note?: string; fields?: LooseFields };
+  return {
+    asOf: data.as_of || '',
+    basisNote: data.basis_note || '',
+    fields: data.fields || {},
+  };
+}
+
+export function valueText(value: unknown): string {
+  if (value === null || value === undefined) return '';
+  if (Array.isArray(value)) return value.map((item) => String(item)).join(' ');
+  return String(value);
+}
+
+export function valueList(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map((item) => String(item)).filter(Boolean);
+  return value ? [String(value)] : [];
+}
+
+export function fieldSources(field: LooseField | undefined): string[] {
+  return (field?.sources ?? []).filter(Boolean);
 }

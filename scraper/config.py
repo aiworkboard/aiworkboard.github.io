@@ -11,6 +11,7 @@ OUTPUT_PATH = PROJECT_ROOT / "src" / "data" / "jobs.json"
 BSKY_STATE_PATH = PROJECT_ROOT / "src" / "data" / "bsky_state.json"
 BSKY_FOLLOW_STATE_PATH = PROJECT_ROOT / "src" / "data" / "bsky_follow_state.json"
 TELEGRAM_STATE_PATH = PROJECT_ROOT / "src" / "data" / "telegram_state.json"
+MASTODON_STATE_PATH = PROJECT_ROOT / "src" / "data" / "mastodon_state.json"
 
 README_PATH = PROJECT_ROOT / "README.md"
 README_MARKER_START = "<!-- JOBS:START -->"

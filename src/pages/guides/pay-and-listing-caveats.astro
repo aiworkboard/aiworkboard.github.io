@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLATFORMS, withBase } from '../../utils/taxonomy';
+import {
+  loadListingCaveats,
+  valueList,
+  valueText,
+} from '../../utils/guides';
+
+const caveats = loadListingCaveats();
+const f = caveats.fields;
+
+const titleBody = valueText(f.title_body_priority?.value);
+const headerVsBody = valueText(f.header_vs_body_pay?.value);
+const unlisted = valueText(f.unlisted_header_pay?.value);
+const referralRule = valueText(f.referral_recruiter_rule?.value);
+
+const sensitive = (f.sensitive_artifact_rule?.value ?? {}) as { warning?: string; terms?: string[] };
+const credential = (f.credential_hardware_rule?.value ?? {}) as { warning?: string; terms?: string[] };
+const payModelTerms = (f.pay_model_detection_terms?.value ?? {}) as Record<string, { value?: string[] }>;
+const referralTerms = valueList(f.referral_detection_terms?.value);
+const handsOnTerms = valueList(f.hands_on_detection_terms?.value);
+
+const rules = [
+  { title: 'Trust the title and body over tags', text: titleBody },
+  { title: 'Header pay can differ from body pay', text: headerVsBody },
+  { title: 'When the header pay is missing', text: unlisted },
+  { title: 'Referral and recruiter roles are different work', text: referralRule },
+].filter((rule) => rule.text);
+
+const modelLabels: Record<string, string> = {
+  hourly: 'Hourly terms',
+  per_accepted_task: 'Per accepted task terms',
+  one_time_flat: 'One-time flat fee terms',
+};
+
+const site = Astro.site ?? new URL('https://example.github.io');
+const pageTitle = 'How to Read AI Training Job Listings: Pay, Referrals & Warnings';
+const metaDescription = 'Understand AI training job listings: header vs body pay, referral roles, sensitive document warnings, credential and hardware requirements, and how to spot the pay model.';
+
+const faqs = [
+  ...(headerVsBody
+    ? [{ question: 'Why does the pay in the job header differ from the description?', answer: headerVsBody }]
+    : []),
+  ...(referralRule
+    ? [{ question: 'How do I know if a listing is a referral role and not hands-on AI training work?', answer: referralRule }]
+    : []),
+  ...(sensitive.warning
+    ? [{ question: 'What documents should I not upload without checking?', answer: sensitive.warning }]
+    : []),
+  ...(credential.warning
+    ? [{ question: 'What credentials or hardware might a listing require?', answer: credential.warning }]
+    : []),
+];
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title={pageTitle} description={metaDescription}>
+  <Fragment set:html={`<script type="application/ld+json">${jsonLd}</script>`} />
+
+  <section class="border-b border-slate-200 bg-gradient-to-b from-indigo-50/80 via-white to-slate-50">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/guides/')} class="transition hover:text-indigo-700">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">Reading listings</span>
+      </nav>
+      <h1 class="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        How to read AI training job listings
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Listings are written by many platforms and teams. Use these rules to compare pay correctly, spot referral roles, and check document or hardware requirements before you apply.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div class="space-y-6">
+        {rules.length > 0 && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">Core rules</h2>
+            <div class="mt-4 space-y-4">
+              {rules.map((rule) => (
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <h3 class="text-sm font-bold text-slate-900">{rule.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-700">{rule.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(sensitive.warning || (sensitive.terms?.length ?? 0) > 0) && (
+          <div class="rounded-3xl border border-amber-200 bg-amber-50/60 p-6">
+            <h2 class="font-heading text-xl font-bold text-amber-950">Sensitive documents warning</h2>
+            {sensitive.warning && <p class="mt-3 text-sm leading-relaxed text-amber-900">{sensitive.warning}</p>}
+            {(sensitive.terms?.length ?? 0) > 0 && (
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {sensitive.terms?.map((term) => (
+                  <span class="rounded-full border border-amber-200 bg-white/70 px-2.5 py-1 text-xs font-medium text-amber-900">{term}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {(credential.warning || (credential.terms?.length ?? 0) > 0) && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">Credentials, hardware and software</h2>
+            {credential.warning && <p class="mt-3 text-sm leading-relaxed text-slate-700">{credential.warning}</p>}
+            {(credential.terms?.length ?? 0) > 0 && (
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {credential.terms?.map((term) => (
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">{term}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {Object.keys(payModelTerms).length > 0 && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">Terms that show the pay model</h2>
+            <div class="mt-4 space-y-3">
+              {Object.entries(payModelTerms).map(([key, item]) => (
+                <details class="group rounded-2xl border border-slate-200 p-4">
+                  <summary class="cursor-pointer text-sm font-bold text-slate-900">
+                    {modelLabels[key] || key}
+                  </summary>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    {valueList(item?.value).join(', ')}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(referralTerms.length > 0 || handsOnTerms.length > 0) && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">Referral role vs hands-on work</h2>
+            {referralTerms.length > 0 && (
+              <div class="mt-3">
+                <p class="text-sm font-semibold text-slate-900">Referral or recruiter terms</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-600">{referralTerms.join(', ')}</p>
+              </div>
+            )}
+            {handsOnTerms.length > 0 && (
+              <div class="mt-4">
+                <p class="text-sm font-semibold text-slate-900">Hands-on AI training terms</p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-600">{handsOnTerms.join(', ')}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {caveats.basisNote && (
+          <p class="text-xs leading-relaxed text-slate-500">{caveats.basisNote}</p>
+        )}
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="font-heading text-lg font-bold text-slate-900">Related guides</h2>
+          <ul class="mt-3 space-y-2">
+            <li>
+              <a href={withBase('/guides/ai-training-jobs/')} class="text-sm font-medium text-slate-700 transition hover:text-indigo-700">
+                AI training jobs overview →
+              </a>
+            </li>
+            {PLATFORMS.map((platform) => (
+              <li>
+                <a href={withBase(`/guides/${platform.slug}/`)} class="text-sm font-medium text-slate-700 transition hover:text-indigo-700">
+                  {platform.name} hiring guide →
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={withBase('/#jobs')}
+            class="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+          >
+            Browse open roles
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

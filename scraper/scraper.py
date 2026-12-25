@@ -2682,6 +2682,12 @@ def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_ur
     safe_feed = markdown_url(f"{web_url}feed.xml")
     safe_raw = markdown_url(raw_jobs_url)
     repo_slug = resolve_repository_slug()
+    guide_links = []
+    for key in active_platforms:
+        slug = PLATFORMS[key]["slug"]
+        guide_url = markdown_url(f"{web_url}guides/{slug}/")
+        name = markdown_escape_text(PLATFORMS[key]["name"])
+        guide_links.append(f"- **{name} guide (onboarding, assessment, pay):** [{guide_url}]({guide_url})")
 
     lines = [
         README_TOP_MARKER_START,
@@ -2731,6 +2737,16 @@ def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_ur
             "```",
             "",
             "_Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._",
+            "",
+            "## Free Hiring Guides",
+            "",
+            f"- **AI training jobs overview:** [{web_url}guides/ai-training-jobs/]({markdown_url(f'{web_url}guides/ai-training-jobs/')})",
+            f"- **How to read job listings:** [{web_url}guides/pay-and-listing-caveats/]({markdown_url(f'{web_url}guides/pay-and-listing-caveats/')})",
+        ]
+        + guide_links
+        + [
+            "",
+            f"**Found this useful?** [Star the repo on GitHub](https://github.com/{repo_slug}) and share the board — every share helps more people find remote AI training work.",
             "",
             f"Last sync: {sync_label} · {total} active jobs across {len(active_platforms)} platforms.",
             README_TOP_MARKER_END,

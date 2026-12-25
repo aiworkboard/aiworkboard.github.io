@@ -72,6 +72,17 @@ curl -s https://aiworkboard.github.io/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
+## Free Hiring Guides
+
+- **AI training jobs overview:** [https://aiworkboard.github.io/guides/ai-training-jobs/](https://aiworkboard.github.io/guides/ai-training-jobs/)
+- **How to read job listings:** [https://aiworkboard.github.io/guides/pay-and-listing-caveats/](https://aiworkboard.github.io/guides/pay-and-listing-caveats/)
+- **Mercor guide (onboarding, assessment, pay):** [https://aiworkboard.github.io/guides/mercor/](https://aiworkboard.github.io/guides/mercor/)
+- **Micro1 guide (onboarding, assessment, pay):** [https://aiworkboard.github.io/guides/micro1/](https://aiworkboard.github.io/guides/micro1/)
+- **Begun guide (onboarding, assessment, pay):** [https://aiworkboard.github.io/guides/begun/](https://aiworkboard.github.io/guides/begun/)
+- **Terac guide (onboarding, assessment, pay):** [https://aiworkboard.github.io/guides/terac/](https://aiworkboard.github.io/guides/terac/)
+
+**Found this useful?** [Star the repo on GitHub](https://github.com/aiworkboard/aiworkboard.github.io) and share the board — every share helps more people find remote AI training work.
+
 Last sync: Dec 25, 2026 05:31 UTC · 823 active jobs across 4 platforms.
 <!-- README:TOP:END -->
 

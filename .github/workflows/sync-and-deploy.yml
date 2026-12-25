@@ -98,6 +98,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scraper/telegram_post.py
 
+      - name: Post newest jobs to Mastodon
+        continue-on-error: true
+        env:
+          MASTODON_INSTANCE_URL: ${{ secrets.MASTODON_INSTANCE_URL }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: python scraper/mastodon_post.py
+
       - name: Follow relevant experts on Bluesky
         continue-on-error: true
         env:
@@ -112,7 +119,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           STATE_FILES=""
-          for file in src/data/bsky_state.json src/data/bsky_follow_state.json src/data/telegram_state.json; do
+          for file in src/data/bsky_state.json src/data/bsky_follow_state.json src/data/telegram_state.json src/data/mastodon_state.json; do
             if [ -f "$file" ]; then
               git add "$file"
               STATE_FILES="$STATE_FILES $file"

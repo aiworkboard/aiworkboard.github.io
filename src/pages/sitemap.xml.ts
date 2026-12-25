@@ -39,6 +39,8 @@ export const GET: APIRoute = ({ site }) => {
     entries.push({ loc: full(`company/${platform.slug}/`), lastmod: latest, changefreq: 'daily', priority: '0.8' });
   }
   entries.push({ loc: full('guides/'), lastmod: latest, changefreq: 'weekly', priority: '0.7' });
+  entries.push({ loc: full('guides/ai-training-jobs/'), lastmod: latest, changefreq: 'weekly', priority: '0.7' });
+  entries.push({ loc: full('guides/pay-and-listing-caveats/'), lastmod: latest, changefreq: 'weekly', priority: '0.7' });
   for (const platform of PLATFORMS) {
     if (loadGuide(platform.slug)) {
       entries.push({ loc: full(`guides/${platform.slug}/`), lastmod: latest, changefreq: 'weekly', priority: '0.7' });
