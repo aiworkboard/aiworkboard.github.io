@@ -11,11 +11,11 @@ import {
   countJobsByCategory,
   formatDateTime,
   latestUpdatedAt,
-  sortJobs,
+  sortJobsMixed,
   withBase,
 } from '../utils/taxonomy';
 
-const jobs = sortJobs(jobsData as Job[]);
+const jobs = sortJobsMixed(jobsData as Job[]);
 const platformCounts = countBySlug(jobs, 'platform_slug');
 const categoryCounts = countJobsByCategory(jobs);
 const regionCounts = countBySlug(jobs, 'region_slug');

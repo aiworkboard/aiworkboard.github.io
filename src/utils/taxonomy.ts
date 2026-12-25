@@ -511,6 +511,33 @@ export function sortJobs(jobs: Job[]): Job[] {
   });
 }
 
+// Mix platforms so jobs with no real post date (like Begun) do not fill the top
+// of the homepage. Each platform keeps its date order; platforms take turns.
+export function sortJobsMixed(jobs: Job[]): Job[] {
+  const sorted = sortJobs(jobs);
+  const buckets = new Map<string, Job[]>();
+  for (const job of sorted) {
+    const key = job.platform_slug || 'other';
+    const bucket = buckets.get(key);
+    if (bucket) bucket.push(job);
+    else buckets.set(key, [job]);
+  }
+  const queues = [...buckets.entries()]
+    .sort((a, b) => {
+      const aKey = String(a[1][0]?.posted_at || a[1][0]?.updated_at || '');
+      const bKey = String(b[1][0]?.posted_at || b[1][0]?.updated_at || '');
+      return bKey.localeCompare(aKey) || a[0].localeCompare(b[0]);
+    })
+    .map(([, queue]) => queue);
+  const mixed: Job[] = [];
+  for (let index = 0; mixed.length < sorted.length; index += 1) {
+    for (const queue of queues) {
+      if (index < queue.length) mixed.push(queue[index]);
+    }
+  }
+  return mixed;
+}
+
 export function countBySlug(jobs: Job[], key: 'platform_slug' | 'category_slug' | 'region_slug'): Record<string, number> {
   return jobs.reduce<Record<string, number>>((counts, job) => {
     const slug = String(job[key] || '');
