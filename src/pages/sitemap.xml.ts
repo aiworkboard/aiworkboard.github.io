@@ -8,6 +8,7 @@ import {
   sortJobs,
   type Job,
 } from '../utils/taxonomy';
+import { loadGuide } from '../utils/guides';
 
 const escapeXml = (value: unknown): string =>
   String(value ?? '')
@@ -36,6 +37,12 @@ export const GET: APIRoute = ({ site }) => {
   }
   for (const platform of PLATFORMS) {
     entries.push({ loc: full(`company/${platform.slug}/`), lastmod: latest, changefreq: 'daily', priority: '0.8' });
+  }
+  entries.push({ loc: full('guides/'), lastmod: latest, changefreq: 'weekly', priority: '0.7' });
+  for (const platform of PLATFORMS) {
+    if (loadGuide(platform.slug)) {
+      entries.push({ loc: full(`guides/${platform.slug}/`), lastmod: latest, changefreq: 'weekly', priority: '0.7' });
+    }
   }
   for (const search of getActiveSearchKeywords(jobs)) {
     entries.push({ loc: full(`search/${search.slug}/`), lastmod: search.jobs[0]?.updated_at || latest, changefreq: 'daily', priority: '0.7' });

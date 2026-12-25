@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobCard from '../../components/JobCard.astro';
+import jobsData from '../../data/jobs.json';
+import {
+  PLATFORMS,
+  formatDate,
+  latestUpdatedAt,
+  sortJobs,
+  withBase,
+  type Job,
+  type PlatformMeta,
+} from '../../utils/taxonomy';
+import {
+  fieldList,
+  fieldText,
+  fieldValue,
+  loadGuide,
+  type PlatformGuide,
+} from '../../utils/guides';
+
+const jobs = jobsData as Job[];
+
+export function getStaticPaths() {
+  return PLATFORMS.filter((platform) => loadGuide(platform.slug)).map((platform) => ({
+    params: { platform: platform.slug },
+    props: { platform, guide: loadGuide(platform.slug) as PlatformGuide },
+  }));
+}
+
+interface Props {
+  platform: PlatformMeta;
+  guide: PlatformGuide;
+}
+
+const { platform, guide } = Astro.props as Props;
+const platformJobs = sortJobs(jobs.filter((job) => job.platform_slug === platform.slug));
+const topJobs = platformJobs.slice(0, 6);
+const otherGuides = PLATFORMS.filter((item) => item.slug !== platform.slug && loadGuide(item.slug));
+const lastUpdated = latestUpdatedAt(platformJobs);
+
+const steps = fieldList(guide, 'onboarding_steps');
+const assessment = fieldText(guide, 'assessment_format');
+const payoutSchedule = fieldText(guide, 'payout_schedule');
+const payoutMethods = fieldList(guide, 'payout_methods');
+const payoutCurrency = fieldText(guide, 'payout_currency');
+const minimumPayout = fieldText(guide, 'minimum_payout');
+const payoutFriction = fieldText(guide, 'payout_friction');
+const identityVerification = fieldText(guide, 'identity_verification');
+const backgroundCheck = fieldText(guide, 'background_check');
+const requiredDocuments = fieldList(guide, 'required_documents');
+const timeTracking = fieldText(guide, 'time_tracking');
+const difficultyLabel = fieldText(guide, 'difficulty_label') || 'Varies';
+const difficultyScore = fieldValue(guide, 'difficulty_score_1_to_5');
+const difficultyNotes = fieldText(guide, 'difficulty_notes');
+
+const pageTitle = `${platform.name} Guide: Onboarding, Assessment & Pay`;
+const metaDescription = `How to join ${platform.name}: ${steps.length ? steps[0] : platform.description} Assessment format, payout schedule, difficulty and open roles.`.slice(0, 158);
+const site = Astro.site ?? new URL('https://example.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const faqs: Array<{ question: string; answer: string }> = [];
+if (steps.length) {
+  faqs.push({
+    question: `How do I start on ${platform.name}?`,
+    answer: steps.join(' '),
+  });
+}
+if (difficultyNotes || difficultyLabel) {
+  faqs.push({
+    question: `How hard is the ${platform.name} onboarding?`,
+    answer: `${difficultyLabel}${difficultyScore ? ` (${difficultyScore}/5)` : ''}. ${difficultyNotes}`.trim(),
+  });
+}
+if (payoutSchedule || payoutMethods.length) {
+  faqs.push({
+    question: `How and when does ${platform.name} pay?`,
+    answer: [payoutSchedule, payoutMethods.join(' ')].filter(Boolean).join(' '),
+  });
+}
+faqs.push({
+  question: `Is ${platform.name} hiring right now?`,
+  answer: platformJobs.length
+    ? `Yes. AIworkboard currently lists ${platformJobs.length} open ${platform.name} roles, updated ${lastUpdated ? formatDate(lastUpdated) : 'every hour'}.`
+    : `No open ${platform.name} roles are listed right now. Check back soon or browse all roles on AIworkboard.`,
+});
+
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title={pageTitle} description={metaDescription}>
+  <Fragment set:html={`<script type="application/ld+json">${faqJsonLd}</script>`} />
+
+  <section class={`border-b border-slate-200 ${platform.softClass}`}>
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/guides/')} class="transition hover:text-indigo-700">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">{platform.name}</span>
+      </nav>
+
+      <div class="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="flex items-start gap-4">
+          <span class={`grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-xl font-bold shadow-sm sm:h-20 sm:w-20 sm:text-2xl ${platform.monogramClass}`}>
+            {platform.monogram}
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-500">Platform guide</p>
+            <h1 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              {platform.name} hiring guide
+            </h1>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
+              Onboarding steps, assessment format, payout schedule and real difficulty for {platform.name}.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href={platform.website}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+              >
+                Apply on {platform.name}
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href={withBase(`/company/${platform.slug}/`)}
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+              >
+                {platformJobs.length} open {platform.name} roles
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-5 lg:w-64">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Typical pay</p>
+          <p class="mt-1 font-heading text-2xl font-bold text-emerald-700">{platform.payRange}</p>
+          <dl class="mt-4 space-y-2 text-xs">
+            <div class="flex justify-between gap-3">
+              <dt class="text-slate-500">Onboarding</dt>
+              <dd class="font-semibold text-slate-800">{difficultyLabel}{difficultyScore ? ` (${difficultyScore}/5)` : ''}</dd>
+            </div>
+            {payoutCurrency && (
+              <div class="flex justify-between gap-3">
+                <dt class="text-slate-500">Currency</dt>
+                <dd class="text-right font-semibold text-slate-800">{payoutCurrency}</dd>
+              </div>
+            )}
+            {lastUpdated && (
+              <div class="flex justify-between gap-3">
+                <dt class="text-slate-500">Listings updated</dt>
+                <dd class="font-semibold text-slate-800">{formatDate(lastUpdated)}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+      <div class="space-y-6">
+        {steps.length > 0 && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">How to start on {platform.name}</h2>
+            <ol class="mt-4 space-y-3">
+              {steps.map((step, index) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-slate-700">
+                  <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-50 text-xs font-bold text-indigo-700">
+                    {index + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {assessment && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">Assessment and screening</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-700">{assessment}</p>
+          </div>
+        )}
+
+        {(payoutSchedule || payoutMethods.length > 0) && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">How and when you get paid</h2>
+            {payoutSchedule && <p class="mt-3 text-sm leading-relaxed text-slate-700">{payoutSchedule}</p>}
+            {payoutMethods.length > 0 && (
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
+                {payoutMethods.map((method) => <li>{method}</li>)}
+              </ul>
+            )}
+            <dl class="mt-4 grid gap-3 sm:grid-cols-2">
+              {payoutCurrency && (
+                <div class="rounded-xl bg-slate-50 p-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Currency</dt>
+                  <dd class="mt-1 text-sm text-slate-700">{payoutCurrency}</dd>
+                </div>
+              )}
+              {minimumPayout && (
+                <div class="rounded-xl bg-slate-50 p-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Minimum payout</dt>
+                  <dd class="mt-1 text-sm text-slate-700">{minimumPayout}</dd>
+                </div>
+              )}
+              {payoutFriction && (
+                <div class="rounded-xl bg-slate-50 p-3 sm:col-span-2">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Payout friction</dt>
+                  <dd class="mt-1 text-sm text-slate-700">{payoutFriction}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        )}
+
+        {(identityVerification || backgroundCheck || requiredDocuments.length > 0 || timeTracking) && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">Identity checks and requirements</h2>
+            <div class="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">
+              {identityVerification && <p><strong class="font-semibold text-slate-900">Identity verification:</strong> {identityVerification}</p>}
+              {backgroundCheck && <p><strong class="font-semibold text-slate-900">Background check:</strong> {backgroundCheck}</p>}
+              {requiredDocuments.length > 0 && (
+                <div>
+                  <p class="font-semibold text-slate-900">What to prepare:</p>
+                  <ul class="mt-1.5 list-disc space-y-1.5 pl-5">
+                    {requiredDocuments.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              )}
+              {timeTracking && <p><strong class="font-semibold text-slate-900">Time tracking:</strong> {timeTracking}</p>}
+            </div>
+          </div>
+        )}
+
+        {(difficultyLabel || difficultyNotes) && (
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="font-heading text-xl font-bold text-slate-900">How hard is {platform.name}?</h2>
+            <p class="mt-2 text-sm font-semibold text-slate-800">
+              {difficultyLabel}{difficultyScore ? ` — ${difficultyScore} out of 5` : ''}
+            </p>
+            {difficultyNotes && <p class="mt-2 text-sm leading-relaxed text-slate-700">{difficultyNotes}</p>}
+          </div>
+        )}
+
+        {guide.sources.length > 0 && (
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+            <h2 class="font-heading text-base font-bold text-slate-900">Sources</h2>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600">
+              {guide.sources.map((source) => (
+                <li>
+                  <a href={source} target="_blank" rel="noopener noreferrer" class="break-all underline decoration-slate-300 underline-offset-2 hover:text-indigo-700">
+                    {source.replace(/^https?:\/\//, '')}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="font-heading text-lg font-bold text-slate-900">Start applying</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            {platform.name} is open to remote contributors. Create a profile, finish the checks and start browsing roles.
+          </p>
+          <a
+            href={platform.website}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+          >
+            Apply on {platform.name}
+            <span aria-hidden="true">→</span>
+          </a>
+          <p class="mt-3 text-xs leading-relaxed text-slate-500">
+            This is a referral link. It costs you nothing extra and keeps AIworkboard free.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="font-heading text-lg font-bold text-slate-900">Other platform guides</h2>
+          <ul class="mt-3 space-y-2">
+            {otherGuides.map((item) => (
+              <li>
+                <a href={withBase(`/guides/${item.slug}/`)} class="text-sm font-medium text-slate-700 transition hover:text-indigo-700">
+                  {item.name} hiring guide →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {topJobs.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Open right now</p>
+          <h2 class="mt-2 font-heading text-2xl font-bold tracking-tight text-slate-900">
+            Latest {platform.name} roles
+          </h2>
+        </div>
+        <a
+          href={withBase(`/company/${platform.slug}/`)}
+          class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-800"
+        >
+          See all {platformJobs.length} {platform.name} roles →
+        </a>
+      </div>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {topJobs.map((job) => (
+          <JobCard job={job} />
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

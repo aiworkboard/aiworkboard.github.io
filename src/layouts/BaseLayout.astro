@@ -157,6 +157,13 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
             </div>
           </details>
 
+          <a
+            href={withBase('/guides/')}
+            class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+          >
+            Guides
+          </a>
+
           <details data-nav class="relative">
             <summary class="flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900">
               Companies
@@ -233,6 +240,12 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
               ))}
             </div>
           </div>
+          <a
+            href={withBase('/guides/')}
+            class="block rounded-xl border border-slate-200 px-4 py-2.5 text-center text-sm font-semibold text-slate-700"
+          >
+            Platform hiring guides
+          </a>
           <div>
             <p class="px-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Jobs by Location</p>
             <div class="mt-2 grid grid-cols-2 gap-1">
@@ -379,6 +392,11 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
                   </a>
                 </li>
               ))}
+              <li class="pt-2">
+                <a href={withBase('/guides/')} class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-800">
+                  Hiring guides →
+                </a>
+              </li>
             </ul>
           </div>
         </div>

@@ -313,12 +313,13 @@ def build_facets(text: str, links: list[str]) -> list[dict[str, Any]]:
     return facets
 
 
-def load_state() -> tuple[dict[str, Any], bool]:
+def load_state(path: Path | None = None) -> tuple[dict[str, Any], bool]:
+    state_path = path or BSKY_STATE_PATH
     empty: dict[str, Any] = {"published_ids": set(), "last_posted": {}, "legacy": False}
-    if not BSKY_STATE_PATH.exists():
+    if not state_path.exists():
         return empty, False
     try:
-        data = json.loads(BSKY_STATE_PATH.read_text(encoding="utf-8"))
+        data = json.loads(state_path.read_text(encoding="utf-8"))
     except Exception as exc:
         print(f"Warning: could not read Bluesky state ({exc}); starting fresh.", flush=True)
         return empty, False
@@ -337,13 +338,14 @@ def load_state() -> tuple[dict[str, Any], bool]:
     return {"published_ids": legacy, "last_posted": {}, "legacy": True}, True
 
 
-def save_state(published_ids: set[str], last_posted: dict[str, str]) -> None:
-    BSKY_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+def save_state(published_ids: set[str], last_posted: dict[str, str], path: Path | None = None) -> None:
+    state_path = path or BSKY_STATE_PATH
+    state_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "published_ids": sorted(published_ids),
         "last_posted": dict(sorted(last_posted.items())),
     }
-    BSKY_STATE_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    state_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 def fetch_published_from_feed(

@@ -91,6 +91,13 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: python scraper/bsky_post.py
 
+      - name: Post newest jobs to Telegram
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scraper/telegram_post.py
+
       - name: Follow relevant experts on Bluesky
         continue-on-error: true
         env:
@@ -105,7 +112,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           STATE_FILES=""
-          for file in src/data/bsky_state.json src/data/bsky_follow_state.json; do
+          for file in src/data/bsky_state.json src/data/bsky_follow_state.json src/data/telegram_state.json; do
             if [ -f "$file" ]; then
               git add "$file"
               STATE_FILES="$STATE_FILES $file"

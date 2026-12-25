@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import jobsData from '../../data/jobs.json';
+import {
+  PLATFORMS,
+  countBySlug,
+  type Job,
+  withBase,
+} from '../../utils/taxonomy';
+import { fieldValue, loadGuide } from '../../utils/guides';
+
+const jobs = jobsData as Job[];
+const platformCounts = countBySlug(jobs, 'platform_slug');
+const guides = PLATFORMS.map((platform) => {
+  const guide = loadGuide(platform.slug);
+  return { platform, guide };
+}).filter((entry) => entry.guide);
+---
+
+<BaseLayout
+  title="AI Training Platform Guides – Onboarding, Assessments & Pay"
+  description="Verified guides for Mercor, Micro1, Begun and Terac. Learn onboarding steps, assessment format, payout schedule, identity checks and difficulty before you apply."
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-indigo-50/80 via-white to-slate-50">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+        <a href={withBase('/')} class="transition hover:text-indigo-700">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-700">Guides</span>
+      </nav>
+      <h1 class="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        AI training platform guides
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        How onboarding, assessments and payouts work on each platform. Each guide is based on public platform documentation, with source links and difficulty notes, so you can pick the right platform and apply with confidence.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-5 sm:grid-cols-2">
+      {guides.map(({ platform, guide }) => (
+        <article class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-indigo-200 hover:shadow-md">
+          <div class="flex items-start gap-3">
+            <span class={`grid h-11 w-11 shrink-0 place-items-center rounded-xl text-sm font-bold ${platform.monogramClass}`}>
+              {platform.monogram}
+            </span>
+            <div>
+              <h2 class="font-heading text-lg font-bold text-slate-900">
+                <a href={withBase(`/guides/${platform.slug}/`)} class="hover:text-indigo-700">
+                  {platform.name} hiring guide
+                </a>
+              </h2>
+              <p class="mt-0.5 text-xs font-semibold text-slate-500">
+                {platform.tagline} · {platformCounts[platform.slug] ?? 0} open roles
+              </p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-slate-600">{platform.description}</p>
+          <dl class="mt-4 grid grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-50 p-3">
+              <dt class="font-semibold uppercase tracking-wider text-slate-400">Typical pay</dt>
+              <dd class="mt-1 text-sm font-bold text-emerald-700">{platform.payRange}</dd>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3">
+              <dt class="font-semibold uppercase tracking-wider text-slate-400">Onboarding</dt>
+              <dd class="mt-1 text-sm font-bold text-slate-800">
+                {guide ? fieldValue(guide, 'difficulty_label') || 'Varies' : 'Varies'}
+              </dd>
+            </div>
+          </dl>
+          <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
+            <a
+              href={withBase(`/guides/${platform.slug}/`)}
+              class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-600"
+            >
+              Read the guide
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={platform.website}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-800"
+            >
+              Apply on {platform.name}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

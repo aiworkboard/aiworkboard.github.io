@@ -79,6 +79,13 @@ const platformCounts = countBySlug(jobs, 'platform_slug');
                 <span aria-hidden="true">→</span>
               </a>
               <a
+                href={withBase(`/guides/${platform.slug}/`)}
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+              >
+                {platform.name} hiring guide
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
                 href={platform.website}
                 target="_blank"
                 rel="nofollow sponsored noopener"
