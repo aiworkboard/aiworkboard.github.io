@@ -73,7 +73,7 @@ const analyticsToken = (import.meta.env.PUBLIC_CF_BEACON_TOKEN || '').trim();
       analyticsToken && (
         <script
           is:inline
-          defer
+          type="module"
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={JSON.stringify({ token: analyticsToken })}
         />
