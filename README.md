@@ -72,6 +72,26 @@ curl -s https://aiworkboard.github.io/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
+## Agent skill: search jobs from the CLI
+
+This repo ships an [Agent Skill](https://agentskills.io/specification) named `aiworkboard-job-finder`. It tells an AI coding agent how to read your project stack, fetch the job feed, and rank the roles that fit.
+
+- **Skill file in this repo:** [`skills/aiworkboard-job-finder/SKILL.md`](https://github.com/aiworkboard/aiworkboard.github.io/blob/main/skills/aiworkboard-job-finder/SKILL.md)
+- **Web copy:** [https://aiworkboard.github.io/skill.md](https://aiworkboard.github.io/skill.md)
+
+```bash
+# Install into your project (npx skills, any agent)
+npx skills add aiworkboard/aiworkboard.github.io --skill aiworkboard-job-finder
+
+# Or with the GitHub CLI (Copilot, Claude Code, Codex, Cursor, Gemini CLI, ...)
+gh skill install aiworkboard/aiworkboard.github.io aiworkboard-job-finder --pin main
+
+# Or just read it
+curl -s https://aiworkboard.github.io/skill.md
+```
+
+_Then ask your agent: "Use the aiworkboard-job-finder skill and find jobs for this project."_
+
 ## Free Hiring Guides
 
 - **AI training jobs overview:** [https://aiworkboard.github.io/guides/ai-training-jobs/](https://aiworkboard.github.io/guides/ai-training-jobs/)
