@@ -49,11 +49,11 @@
       },
       "basis": "verified_source",
       "sources": [
-        "https://talent.docs.mercor.com/how-to/payments",
-        "https://library.micro1.ai/working/deel",
-        "https://library.micro1.ai/working/faqs",
-        "https://begun.com/expert-terms",
-        "https://terac.com/docs/experts/how-to/payments"
+        "https://talent.docs.mercor.com/how-to/payments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+        "https://library.micro1.ai/working/deel?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+        "https://library.micro1.ai/working/faqs?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+        "https://begun.com/expert-terms?ref=4pwfp1djufvv",
+        "https://terac.com/docs/experts/how-to/payments?ref=56cf2446"
       ]
     },
     "typical_hiring_flow": {

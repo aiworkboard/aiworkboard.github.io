@@ -11,14 +11,14 @@
           "value": "Mercor",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/create-account"
+            "https://talent.docs.mercor.com/how-to/create-account?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "expert_page": {
-          "value": "https://work.mercor.com/explore",
+          "value": "https://work.mercor.com/explore?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/create-account"
+            "https://talent.docs.mercor.com/how-to/create-account?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "onboarding_steps": {
@@ -33,25 +33,25 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/create-account",
-            "https://talent.docs.mercor.com/working/project-onboarding"
+            "https://talent.docs.mercor.com/how-to/create-account?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/working/project-onboarding?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "assessment_format": {
           "value": "AI interview with role-specific questions, typically about 20 minutes; camera and microphone required and full-screen sharing may be required. The AI generates a transcript and evaluation, and human reviewers may review it. Official AI interview retakes are allowed up to three times and reset application progress. Mercor also uses written or multiple-choice forms and some cognitive or task-based assessments; most assessments allow only one submission, and some disable copy/paste and restrict AI-tool use.",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/assessments",
-            "https://talent.docs.mercor.com/support/ai-interview"
+            "https://talent.docs.mercor.com/how-to/assessments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/support/ai-interview?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "payout_schedule": {
           "value": "Hourly work is paid weekly: the work week is Saturday 12:00 AM through Friday 11:59 PM IST, and payout is released by end of day PST Wednesday (may be Thursday locally). Bonuses, work-trial pay, and referral payouts use separate Wednesday/Friday PST release windows. First Stripe payout has a 7-day holding period. Standard Stripe payout takes up to 7 business days after release; Instant Payout costs 1.0% and takes about 30 minutes where eligible.",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/payments",
-            "https://talent.docs.mercor.com/time-tracking-pay/payouts",
-            "https://talent.docs.mercor.com/working/project-onboarding"
+            "https://talent.docs.mercor.com/how-to/payments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/time-tracking-pay/payouts?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/working/project-onboarding?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "payout_methods": {
@@ -61,15 +61,15 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/payments",
-            "https://talent.docs.mercor.com/policies/supported-countries"
+            "https://talent.docs.mercor.com/how-to/payments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/policies/supported-countries?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "payout_currency": {
           "value": "Contracts are denominated in USD; Stripe or Wise converts to the expert's local currency at payout.",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/how-to/payments"
+            "https://talent.docs.mercor.com/how-to/payments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "minimum_payout": {
@@ -82,8 +82,8 @@
           "value": "Persona identity verification is mandatory and usually repeated for each new offer: government-issued ID plus a short selfie video, finished on a phone. Background checks are generally required before work, often via Certn, with about a 5-business-day turnaround. U.S. tax/Stripe setup may require an SSN.",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/working/project-onboarding",
-            "https://talent.docs.mercor.com/how-to/payments"
+            "https://talent.docs.mercor.com/working/project-onboarding?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/how-to/payments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "required_documents": {
@@ -95,15 +95,15 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/working/project-onboarding",
-            "https://talent.docs.mercor.com/how-to/payments"
+            "https://talent.docs.mercor.com/working/project-onboarding?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "https://talent.docs.mercor.com/how-to/payments?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "time_tracking": {
           "value": "Insightful desktop app is required for hourly projects to track time for weekly payouts. Supported on Windows 10+ and macOS 11+; Linux is beta only; Chromebooks, iPads, and phones are not supported.",
           "basis": "verified_source",
           "sources": [
-            "https://talent.docs.mercor.com/working/project-onboarding"
+            "https://talent.docs.mercor.com/working/project-onboarding?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4"
           ]
         },
         "difficulty_score_1_to_5": {
@@ -132,14 +132,14 @@
           "value": "micro1",
           "basis": "verified_source",
           "sources": [
-            "https://www.micro1.ai/experts"
+            "https://www.micro1.ai/experts?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "expert_page": {
-          "value": "https://www.micro1.ai/experts",
+          "value": "https://www.micro1.ai/experts?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
           "basis": "verified_source",
           "sources": [
-            "https://www.micro1.ai/experts"
+            "https://www.micro1.ai/experts?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "onboarding_steps": {
@@ -152,27 +152,27 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://www.micro1.ai/experts",
-            "https://library.micro1.ai/getting-started/introduction",
-            "https://library.micro1.ai/getting-started/getting-certified",
-            "https://library.micro1.ai/how-onboarding-works",
-            "https://library.micro1.ai/working/deel"
+            "https://www.micro1.ai/experts?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/getting-started/introduction?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/getting-started/getting-certified?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/how-onboarding-works?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/working/deel?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "assessment_format": {
           "value": "AI voice interview with Zara: open-ended technical questions based on the chosen role, scenario-based questions, a coding challenge for technical roles, and a human-data exercise for annotator roles. The interview is recorded and reviewed by human recruiters. Each skill takes about 7 minutes to evaluate; interviews run about 20 to 40 minutes in total. Certified skills from July 2025 onward may be reused, so later roles can skip skills or the whole interview.",
           "basis": "verified_source",
           "sources": [
-            "https://www.micro1.ai/ai-interview-guide",
-            "https://library.micro1.ai/getting-started/introduction"
+            "https://www.micro1.ai/ai-interview-guide?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/getting-started/introduction?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "payout_schedule": {
           "value": "Semi-monthly: work from the 1st through the 15th is paid around the 20th; work from the 16th through month-end is paid around the 5th of the following month. Payroll uses PST. U.S.-based contractors may receive funds one business day later; if the 5th or 20th is a weekend or U.S. bank holiday, payment moves to the next business day. Micro1 notes rare 1 to 2 day variation.",
           "basis": "verified_source",
           "sources": [
-            "https://library.micro1.ai/working/payroll-policy",
-            "https://library.micro1.ai/working/deel"
+            "https://library.micro1.ai/working/payroll-policy?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/working/deel?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "payout_methods": {
@@ -181,15 +181,15 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://library.micro1.ai/working/deel",
-            "https://library.micro1.ai/working/faqs"
+            "https://library.micro1.ai/working/deel?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "https://library.micro1.ai/working/faqs?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "payout_currency": {
           "value": "USD",
           "basis": "verified_source",
           "sources": [
-            "https://library.micro1.ai/working/faqs"
+            "https://library.micro1.ai/working/faqs?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "minimum_payout": {
@@ -202,7 +202,7 @@
           "value": "After meeting minimum certification criteria, experts complete a profile and validate ID through a third-party provider; micro1 says it never sees or stores the documents. Some projects may add client requirements after onboarding.",
           "basis": "verified_source",
           "sources": [
-            "https://library.micro1.ai/getting-started/getting-certified"
+            "https://library.micro1.ai/getting-started/getting-certified?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "background_check": {
@@ -215,7 +215,7 @@
           "value": "Hourly projects use Hubstaff; project leads export Hubstaff hours into Deel at the end of each payroll cycle. Per-task projects pay by approved task completions rather than tracked hours.",
           "basis": "verified_source",
           "sources": [
-            "https://library.micro1.ai/working/deel"
+            "https://library.micro1.ai/working/deel?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984"
           ]
         },
         "difficulty_score_1_to_5": {
@@ -244,15 +244,15 @@
           "value": "Begun (formerly Ethos)",
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/experts",
-            "https://app.begun.com/news/begun"
+            "https://begun.com/experts?ref=4pwfp1djufvv",
+            "https://app.begun.com/news/begun?ref=4pwfp1djufvv"
           ]
         },
         "expert_page": {
-          "value": "https://begun.com/experts",
+          "value": "https://begun.com/experts?ref=4pwfp1djufvv",
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/experts"
+            "https://begun.com/experts?ref=4pwfp1djufvv"
           ]
         },
         "onboarding_steps": {
@@ -265,18 +265,18 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/experts",
-            "https://begun.com/expert-terms",
-            "https://begun.com/privacy",
-            "https://app.begun.com/news/begun"
+            "https://begun.com/experts?ref=4pwfp1djufvv",
+            "https://begun.com/expert-terms?ref=4pwfp1djufvv",
+            "https://begun.com/privacy?ref=4pwfp1djufvv",
+            "https://app.begun.com/news/begun?ref=4pwfp1djufvv"
           ]
         },
         "assessment_format": {
           "value": null,
           "basis": null,
           "sources": [
-            "https://begun.com/expert-terms",
-            "https://begun.com/expert-code"
+            "https://begun.com/expert-terms?ref=4pwfp1djufvv",
+            "https://begun.com/expert-code?ref=4pwfp1djufvv"
           ],
           "note": "No single standard assessment format is published. The Expert Terms say a Tutorial may be required before Projects and may require annual reaffirmation; project/campaign onboarding can add its own rules or checks."
         },
@@ -284,7 +284,7 @@
           "value": "Project-specific. Terms say payment terms are notified at project start; most projects pay on an agreed cycle (for example weekly or monthly) or after project completion, subject to required invoices and reports. Submit invoices/reports before the end of each payment cycle and within 3 days of project completion; off-boarded experts must submit within 48 hours or risk forfeiture.",
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/expert-terms"
+            "https://begun.com/expert-terms?ref=4pwfp1djufvv"
           ]
         },
         "payout_methods": {
@@ -294,7 +294,7 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/privacy"
+            "https://begun.com/privacy?ref=4pwfp1djufvv"
           ]
         },
         "payout_currency": {
@@ -313,15 +313,15 @@
           "value": "Persona may require a government-issued photo ID, a live selfie and short video, and a biometric facial geometry check; Begun says it does not receive or store the ID image, selfie, video, or biometric template. Sanctions, watchlist, and adverse-media screening may also run, and background checks may be required before a project.",
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/expert-terms",
-            "https://begun.com/privacy"
+            "https://begun.com/expert-terms?ref=4pwfp1djufvv",
+            "https://begun.com/privacy?ref=4pwfp1djufvv"
           ]
         },
         "tutorial_requirement": {
           "value": "Begun may require a Tutorial before participation in projects and may require re-completion and re-acceptance annually.",
           "basis": "verified_source",
           "sources": [
-            "https://begun.com/expert-terms"
+            "https://begun.com/expert-terms?ref=4pwfp1djufvv"
           ]
         },
         "difficulty_score_1_to_5": {
@@ -350,14 +350,14 @@
           "value": "Terac",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/welcome"
+            "https://terac.com/docs/experts/welcome?ref=56cf2446"
           ]
         },
         "expert_page": {
-          "value": "https://terac.com/join",
+          "value": "https://terac.com/join?ref=56cf2446",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/how-to/create-account"
+            "https://terac.com/docs/experts/how-to/create-account?ref=56cf2446"
           ]
         },
         "onboarding_steps": {
@@ -370,27 +370,27 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/welcome",
-            "https://terac.com/docs/experts/how-to/create-account",
-            "https://terac.com/docs/experts/how-to/setup-profile",
-            "https://terac.com/docs/experts/working/interviews",
-            "https://terac.com/docs/experts/working"
+            "https://terac.com/docs/experts/welcome?ref=56cf2446",
+            "https://terac.com/docs/experts/how-to/create-account?ref=56cf2446",
+            "https://terac.com/docs/experts/how-to/setup-profile?ref=56cf2446",
+            "https://terac.com/docs/experts/working/interviews?ref=56cf2446",
+            "https://terac.com/docs/experts/working?ref=56cf2446"
           ]
         },
         "assessment_format": {
           "value": "Reusable task assessments in the Assessments page or inside an opportunity: open an assessment, work on a field task such as solving a case or building a model, save drafts, and submit once; submitted answers cannot be edited or retaken and can be reused by opportunities asking for the same assessment. Opportunities may also use screeners and a Quick chat AI screening interview (standard about 3 minutes, some longer) whose recording/transcript is reviewed by a person or automated review.",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/working/assessments",
-            "https://terac.com/docs/experts/working/interviews"
+            "https://terac.com/docs/experts/working/assessments?ref=56cf2446",
+            "https://terac.com/docs/experts/working/interviews?ref=56cf2446"
           ]
         },
         "payout_schedule": {
           "value": "One-time work: earnings enter the Terac balance shortly after approval. Hourly or per-task project work: paid on the project's payout schedule, shown in the project Payout tab. Withdrawals: move balance to payout balance (usually instant and free), then standard bank transfer typically arrives in 1 to 3 business days. Minimum withdrawal is $12.50; maximum is $10,000 per day; Virtual Incentives cashouts are $5 to $2,000 each.",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/policies/payout-policy",
-            "https://terac.com/docs/experts/support/faq"
+            "https://terac.com/docs/experts/policies/payout-policy?ref=56cf2446",
+            "https://terac.com/docs/experts/support/faq?ref=56cf2446"
           ]
         },
         "payout_methods": {
@@ -400,38 +400,38 @@
           ],
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/policies/payout-policy",
-            "https://terac.com/docs/experts/support/faq"
+            "https://terac.com/docs/experts/policies/payout-policy?ref=56cf2446",
+            "https://terac.com/docs/experts/support/faq?ref=56cf2446"
           ]
         },
         "payout_currency": {
           "value": "Earnings are tracked in USD; conversion may apply on withdrawal depending on country and method.",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/policies/payout-policy"
+            "https://terac.com/docs/experts/policies/payout-policy?ref=56cf2446"
           ]
         },
         "minimum_payout": {
           "value": "$12.50",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/policies/payout-policy",
-            "https://terac.com/docs/experts/support/faq"
+            "https://terac.com/docs/experts/policies/payout-policy?ref=56cf2446",
+            "https://terac.com/docs/experts/support/faq?ref=56cf2446"
           ]
         },
         "identity_verification": {
           "value": "One-time identity verification before the first withdrawal, handled by the payout partner: personal details plus government photo ID; U.S. participants also provide tax information such as an SSN. Earnings remain in the Terac balance until verification clears.",
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/policies/payout-policy"
+            "https://terac.com/docs/experts/policies/payout-policy?ref=56cf2446"
           ]
         },
         "onboarding_interview_required": {
           "value": false,
           "basis": "verified_source",
           "sources": [
-            "https://terac.com/docs/experts/how-to/setup-profile",
-            "https://terac.com/docs/experts/working/interviews"
+            "https://terac.com/docs/experts/how-to/setup-profile?ref=56cf2446",
+            "https://terac.com/docs/experts/working/interviews?ref=56cf2446"
           ]
         },
         "difficulty_score_1_to_5": {
