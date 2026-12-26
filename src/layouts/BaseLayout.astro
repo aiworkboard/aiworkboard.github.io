@@ -419,7 +419,13 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
         )}
 
         <div class="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} AIworkboard. All rights reserved.</p>
+          <p>
+            © {year} AIworkboard. All rights reserved.
+            <span class="mx-1.5 text-slate-300">·</span>
+            <a href={withBase('/skill.md')} class="font-semibold text-indigo-600 transition hover:text-indigo-800">
+              For agents: job finder skill
+            </a>
+          </p>
           <p>Independent job board — always verify role details on the platform before applying.</p>
         </div>
       </div>
