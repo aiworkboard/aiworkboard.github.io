@@ -13,6 +13,7 @@ import {
   type Job,
 } from '../../utils/taxonomy';
 import { parseBaseSalary } from '../../utils/pay';
+import { applicantCountries } from '../../utils/locations';
 
 const jobs = jobsData as Job[];
 
@@ -60,10 +61,8 @@ const validThrough = Number.isNaN(updatedMs)
   : new Date(updatedMs + 72 * 60 * 60 * 1000).toISOString();
 
 const baseSalary = parseBaseSalary(job.pay);
-const applicantLocation =
-  job.region_slug === 'open-worldwide'
-    ? { '@type': 'Country', name: 'Worldwide' }
-    : { '@type': 'AdministrativeArea', name: region.name };
+// Google needs real countries here; a zone name such as "Worldwide" counts as missing.
+const applicantLocation = applicantCountries(job.region_slug);
 
 const jobPosting: Record<string, unknown> = {
   '@context': 'https://schema.org/',
