@@ -27,7 +27,6 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -129,23 +128,23 @@ def interest_score(job: dict[str, Any]) -> float:
 
 
 def pick_diverse(pool: list[dict[str, Any]], limit: int = MAX_JOBS_PER_POST) -> list[dict[str, Any]]:
-    chosen: list[dict[str, Any]] = []
-    deferred: list[dict[str, Any]] = []
-    platforms: Counter[str] = Counter()
+    """Take one job from each platform in turn, so the first jobs are mixed."""
+    queues: dict[str, list[dict[str, Any]]] = {}
     for job in pool:
         platform = str(job.get("platform") or job.get("platform_slug") or "")
-        if len(chosen) < limit and platforms[platform] < 2:
-            chosen.append(job)
-            platforms[platform] += 1
-        else:
-            deferred.append(job)
-        if len(chosen) >= limit:
-            break
-    if len(chosen) < limit:
-        for job in deferred:
+        queues.setdefault(platform, []).append(job)
+    chosen: list[dict[str, Any]] = []
+    while len(chosen) < limit:
+        added = False
+        for queue in queues.values():
+            if not queue:
+                continue
+            chosen.append(queue.pop(0))
+            added = True
             if len(chosen) >= limit:
                 break
-            chosen.append(job)
+        if not added:
+            break
     return chosen[:limit]
 
 
