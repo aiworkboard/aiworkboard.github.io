@@ -37,6 +37,8 @@ const repository = process.env.GITHUB_REPOSITORY || 'aiworkboard/aiworkboard.git
 const repoUrl = process.env.PUBLIC_REPO_URL || `https://github.com/${repository}`;
 const repoName = repository.replace(/^https?:\/\/(www\.)?github\.com\//, '');
 const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We may earn a commission at no extra cost to you.';
+// Cloudflare Web Analytics: cookieless, one small deferred script. Off when no token is set.
+const analyticsToken = (import.meta.env.PUBLIC_CF_BEACON_TOKEN || '').trim();
 ---
 
 <!doctype html>
@@ -67,6 +69,16 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    {
+      analyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-900">
     <div class="border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs leading-relaxed text-amber-900 sm:text-[13px]">
