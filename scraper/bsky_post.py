@@ -196,7 +196,19 @@ def select_candidates(
             published_pool.append((job, ts))
 
     if new_pool:
-        return pick_diverse(newest_first([job for job, _ in new_pool])), "new"
+        # New jobs can all come from one platform (for example Begun, which has
+        # no real post date). Fill the rest of the post from older unpublished
+        # jobs so each post shows a mix of platforms.
+        old_sorted = sorted(
+            old_unpublished,
+            key=lambda pair: (
+                -interest_score(pair[0]),
+                -pair[1].timestamp(),
+                str(pair[0].get("id") or ""),
+            ),
+        )
+        combined = newest_first([job for job, _ in new_pool]) + [job for job, _ in old_sorted]
+        return pick_diverse(combined), "new"
 
     if old_unpublished:
         old_sorted = sorted(
