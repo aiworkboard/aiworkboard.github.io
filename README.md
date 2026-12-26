@@ -84,7 +84,7 @@ This repo ships an [Agent Skill](https://agentskills.io/specification) named `ai
 npx skills add aiworkboard/aiworkboard.github.io --skill aiworkboard-job-finder
 
 # Or with the GitHub CLI (Copilot, Claude Code, Codex, Cursor, Gemini CLI, ...)
-gh skill install aiworkboard/aiworkboard.github.io aiworkboard-job-finder
+gh skill install aiworkboard/aiworkboard.github.io aiworkboard-job-finder --pin main
 
 # Or just read it
 curl -s https://aiworkboard.github.io/skill.md
