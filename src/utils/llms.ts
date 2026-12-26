@@ -91,7 +91,7 @@ export function buildLlmsFullText(jobs: Job[], full: (path: string) => string, l
     lines.push(`- Posted: ${job.posted_at || job.updated_at}`);
     lines.push(`- Last verified: ${job.updated_at}`);
     lines.push('');
-    lines.push(job.description_full || job.description || job.title);
+    lines.push(job.description || job.title);
     lines.push('');
   }
   return lines.join('\n');
