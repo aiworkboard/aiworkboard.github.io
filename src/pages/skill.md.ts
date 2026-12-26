@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const skillPath = fileURLToPath(
-  new URL('../../.agents/skills/aiworkboard-job-finder/SKILL.md', import.meta.url),
+  new URL('../../skills/aiworkboard-job-finder/SKILL.md', import.meta.url),
 );
 
 export const GET: APIRoute = () => {

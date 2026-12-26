@@ -76,7 +76,7 @@ _Each job includes `title`, `platform`, `category`, `region`, `pay`, `descriptio
 
 This repo ships an [Agent Skill](https://agentskills.io/specification) named `aiworkboard-job-finder`. It tells an AI coding agent how to read your project stack, fetch `jobs.json`, and rank the roles that fit.
 
-- **Skill file in this repo:** [`.agents/skills/aiworkboard-job-finder/SKILL.md`](.agents/skills/aiworkboard-job-finder/SKILL.md)
+- **Skill file in this repo:** [`skills/aiworkboard-job-finder/SKILL.md`](skills/aiworkboard-job-finder/SKILL.md)
 - **Web copy:** [https://aiworkboard.github.io/skill.md](https://aiworkboard.github.io/skill.md)
 
 ```bash
@@ -167,7 +167,7 @@ src/pages/bob/index.astro               Standalone Bob agent page
 src/styles/bob.css                      Standalone Bob page styling
 worker/                                 Cloudflare Worker inference endpoint (secret + CORS)
 tests/agent/                            Bob network, runtime, and Worker tests
-.agents/skills/aiworkboard-job-finder/ Agent skill for agents (SKILL.md, served at /skill.md)
+skills/aiworkboard-job-finder/ Agent skill for agents (SKILL.md, served at /skill.md)
 src/pages/skill.md.ts                   Serves the agent skill file from one source
 README.md                               Auto-updated README (top block + job table)
 ```
