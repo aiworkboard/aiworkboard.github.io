@@ -33,6 +33,7 @@ function headerLines(jobs: Job[], full: (path: string) => string, lastUpdated: s
     `- [Sitemap](${full('sitemap.xml')}): all pages, including every job detail page.`,
     `- [Hiring guides](${full('guides/')}): platform guides and pay information.`,
     `- [llms-full.txt](${full('llms-full.txt')}): this file plus full job descriptions.`,
+    `- [Job finder skill](${full('skill.md')}): CLI steps and commands to match the jobs feed to a project stack.`,
     '',
     '## Categories',
     '',
