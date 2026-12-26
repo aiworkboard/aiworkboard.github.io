@@ -196,7 +196,7 @@ def select_candidates(
             published_pool.append((job, ts))
 
     if new_pool:
-        return newest_first([job for job, _ in new_pool])[:MAX_JOBS_PER_POST], "new"
+        return pick_diverse(newest_first([job for job, _ in new_pool])), "new"
 
     if old_unpublished:
         old_sorted = sorted(
