@@ -76,6 +76,7 @@ export const GET: APIRoute = ({ site }) => {
       region_slug: job.region_slug,
       pay: job.pay,
       description: job.description || '',
+      description_full: job.description_full || job.description || '',
       apply_url: job.apply_url,
       source_url: job.source_url || job.apply_url,
       posted_at: job.posted_at || '',

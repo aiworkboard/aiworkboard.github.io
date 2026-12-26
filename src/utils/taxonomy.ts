@@ -9,6 +9,7 @@ export interface Job {
   region_slug: string;
   pay: string;
   description?: string;
+  description_full?: string;
   apply_url: string;
   source_url?: string;
   posted_at?: string;

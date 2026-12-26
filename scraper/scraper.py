@@ -781,13 +781,18 @@ def normalize_pay(value: Any) -> str:
     return pay.strip(" ,.;|·•")[:80]
 
 
-def brief_description(text: Any, limit: int = 240) -> str:
+def brief_description(text: Any, limit: int = 600) -> str:
     cleaned = strip_html(text)
     cleaned = re.sub(r"[*_`#>]+", " ", cleaned)
     cleaned = normalize_text(cleaned)
     if len(cleaned) <= limit:
         return cleaned
-    shortened = cleaned[:limit].rstrip()
+    window = cleaned[:limit]
+    # Prefer a full sentence. Keep at least half the window so the text stays useful.
+    ends = [match.end() for match in re.finditer(r"[.!?](?=\s|$)", window)]
+    if ends and ends[-1] >= limit // 2:
+        return window[: ends[-1]].rstrip()
+    shortened = window.rstrip()
     if " " in shortened:
         shortened = shortened[: shortened.rfind(" ")]
     return shortened.rstrip(" ,.;:-") + "…"
@@ -2432,6 +2437,7 @@ def build_job(
         "region_slug": region_slug,
         "pay": pay,
         "description": brief,
+        "description_full": description,
         "apply_url": apply_url,
         "source_url": stored_source_url,
         "posted_at": posted_at,
